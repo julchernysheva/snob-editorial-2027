@@ -18,3 +18,5 @@
  .rubric-menu[data-mobile-open="true"]>.rubric-list{display:block;max-height:60vh;overflow:auto;padding-top:10px}.rubric-disclosure{width:44px;flex-basis:44px}.rubric-leaf{padding-left:44px}.rubric-link{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.rubric-disclosure svg{transition:none}}
+
+.workspace .format-view.format-editorial{display:block!important}.workspace .format-editorial>.concept-column{width:100%;padding:16px 0!important;border-left:0;overflow:visible}.format-editorial>.childlinks{margin-top:24px}
