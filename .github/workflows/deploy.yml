@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -22,5 +23,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
+      - name: Wait for Pages package availability
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_REPOSITORY: ${{ github.repository }}
+          PAGES_RUN_ID: ${{ github.run_id }}
+        run: |
+          for attempt in $(seq 1 20); do
+            pages_artifact=$(gh api "repos/$PAGES_REPOSITORY/actions/runs/$PAGES_RUN_ID/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id')
+            if [ -n "$pages_artifact" ]; then exit 0; fi
+            sleep 3
+          done
+          echo "Pages package did not become available in time."
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
