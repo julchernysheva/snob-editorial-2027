@@ -15,7 +15,7 @@ const ANNUAL_CONTINUOUS = [
  ['Русский интеллект','раз в месяц'],['Инженеры нового мира','раз в месяц']
 ];
 function annualRubricTarget(label){
- const aliases={'Промышленность нового мира':'Промышленность'};
+ const aliases={'Промышленность нового мира':'Промышленность','Русский интеллект':'| RU | Интеллект'};
  const target=aliases[label]||label;
  for(const section of names){const node=flatten(formatNodes(DATA[section])).find(n=>n.label===target);if(node)return {section,node};}
  return null;
