@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ru" data-edition="23"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Нижний Новгород × «Сноб» · По настоящему · 2027</title><style>@font-face{font-family:Editorial;src:url(../shared-assets/9b5264a7b4ee3f41b7232b14a9906f0bdf9dc4dffdfbb70eba729dc74cd4cf93.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Editorial;src:url(../shared-assets/61d7a82acf413a2852ed73c9f1da237cbe36f81032239931a75eccc7b93f5c6a.woff) format("woff");font-weight:400;font-display:swap}
+:root{--paper:#fbfaf7;--ink:#1d2229;--blue:#214a80;--muted:#52677d;--line:#bdc6cb;--ui:#181c22;font-family:Editorial,Arial,sans-serif;}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;color:var(--ink)}body{background:var(--ui)}
+#frame{height:calc(100dvh - 54px);display:grid;place-items:center;overflow:hidden}
+#mount{position:relative}#stage{width:1600px;height:900px;transform-origin:0 0;position:absolute;inset:0}
+.slide{position:absolute;inset:0;width:1600px;height:900px;overflow:hidden;background:var(--paper);visibility:hidden}
+.slide.shown{visibility:visible}
+.slide h1,.slide h2,.slide h3,.slide p,.slide figure{margin:0}
+.slide a{color:var(--blue);text-underline-offset:.17em;text-decoration-thickness:1px}
+.slide figure{position:absolute}
+.slide figure img,.figure-destination{width:100%;height:100%;display:block}
+.slide figure img{object-fit:var(--mode,contain);object-position:var(--align,left top)}
+.slide figcaption{display:none}
+.mast{position:absolute;left:52px;right:52px;top:40px;height:124px;border-bottom:1px solid var(--line)}
+.mast>p{font-size:16px;font-weight:700;line-height:20px;letter-spacing:.055em;color:var(--muted)}
+.mast h1{position:absolute;top:40px;left:-3px;font-size:66px;font-weight:700;line-height:1;letter-spacing:-.052em;color:var(--blue)}
+.page-mark{position:absolute;bottom:27px;left:52px;right:52px;display:flex;justify-content:flex-end;color:var(--blue);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;line-height:19px}
+.slide h2{font-size:19px;line-height:24px;font-weight:700;letter-spacing:.005em;color:var(--blue);margin:0 0 10px}
+.slide h3{font-size:19px;font-weight:700;line-height:23px}
+.text-block p,.hero-panel p,.mag-copy>p{font-size:21px;line-height:1.245;letter-spacing:-.007em}
+.text-block p+p,.hero-panel p+p,.mag-copy>p+p{margin-top:9px}
+.idea-copy,.mechanic-copy,.hero-panel,.format-col,.mag-copy,.integration,.cover-head,.cover-copy,.cal-grid,.volume,.atlas-copy{position:absolute;}
+.idea-copy{top:194px}.mechanic-copy,.hero-panel{top:693px;border-top:1px solid var(--line);padding-top:11px}
+.mechanic-copy .text-flow{display:block;column-count:1}
+.idea-copy p,.mechanic-copy p,.hero-panel p{font-size:20px;line-height:1.24}
+.mechanic-copy p+p,.hero-panel p+p{margin-top:6px}
+.hero-panel h3{margin-bottom:2px}.hero-panel .hero-row+.hero-row{margin-top:10px}
+.hero-panel .hero-row p{font-size:18px;line-height:1.18}
+.format-col{top:194px}
+.format-col .format-copy{position:static;width:100%}
+.format-copy p{font-size:23px;line-height:1.28}.format-copy p+p{margin-top:14px}
+.format-copy strong{font-weight:700}
+.published{position:absolute;top:327px;left:0;right:0;border-top:1px solid var(--line);padding-top:12px}
+.published a{font-size:21px;line-height:1.25}
+.mag-copy{top:194px}
+.integration{top:665px;border-top:1px solid var(--line);padding-top:12px}
+.integration p{margin-bottom:11px;font-size:20px;line-height:1.23}.integration span{display:block;font-size:18px;margin-top:2px;color:var(--muted)}
+.integration a{text-decoration:none}.integration a:hover{text-decoration:underline}
+.cover-head{top:208px;font-size:110px;font-weight:700;line-height:.92;letter-spacing:-.055em;color:var(--blue)}
+.cover-copy{top:343px}.cover-copy p{font-size:24px;line-height:1.28}.cover-copy p+p{margin-top:16px}
+.cal-grid{top:197px;display:grid;gap:18px;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.45fr)}
+.cal-item{border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding-top:10px;text-decoration:none;color:var(--blue)}
+.cal-item strong{font-size:37px;letter-spacing:-.045em;line-height:1;font-weight:700}
+.cal-item span{font-size:19px;line-height:1.1;color:var(--ink)}
+.award strong{font-size:26px;line-height:1.05}
+.atlas-copy{top:353px}.volume{top:746px;border-top:1px solid var(--line);padding-top:10px;font-size:18px;line-height:1.18}
+.volume strong{display:block;color:var(--blue);font-size:25px;margin-bottom:5px}
+.atlas-figure .print-atlas{display:none}.atlas-figure img{object-position:left top}
+.lab-pair>figure,.photoessay>figure{position:absolute}
+.photoessay .archive-kicker{position:absolute;top:194px;left:52px;color:var(--blue);font-size:18px;line-height:24px;font-weight:700}
+.childhood-circle img{border-radius:50%;object-fit:cover}
+#controls{height:54px;display:flex;align-items:center;justify-content:center;gap:10px;color:#eee;font-size:13px}
+button,select{font:inherit}button,#separate{background:transparent;border:1px solid #656461;color:inherit;border-radius:5px;min-width:36px;height:32px;cursor:pointer;padding:3px 10px}
+button:disabled{opacity:.30;cursor:default}button:not(:disabled):hover,#separate:hover{background:#414750}
+#separate{display:grid;place-items:center;text-decoration:none;white-space:nowrap}
+#count{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+#picker{color:#f6f4f0;background:var(--ui);border:0;width:118px;cursor:pointer}
+#full{font-size:18px}.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #4f8de5;outline-offset:3px}
+@media screen{
+ body.reading #frame{display:block;overflow:auto;background:var(--paper)}
+ body.reading #mount,body.reading #stage{width:100%!important;height:auto!important;position:static;transform:none!important}
+ body.reading .slide{display:none;position:static;width:100%;height:auto;overflow:visible;max-width:880px;margin:auto;padding:24px 5vw;background:var(--paper)}
+ body.reading .slide.shown{display:flex;flex-direction:column;gap:24px}
+ body.reading .slide :is(.mast,.mast h1,.cover-head,.cover-copy,.text-block,.cal-grid,.mag-copy,.format-col,.published,.hero-panel,.integration,.volume,figure,.archive-kicker,.page-mark){position:static!important;width:100%!important;height:auto!important}
+ body.reading .mast{padding-bottom:18px}
+ body.reading .mast h1{margin-top:12px}
+ body.reading .slide :is(.mast h1,.cover-head){font-size:clamp(34px,7.5vw,67px);letter-spacing:-.05em}
+ body.reading .slide figure{margin-bottom:14px}
+ body.reading figure img{max-width:100%;width:auto;height:auto;max-height:65vh}
+ body.reading .childhood-circle img{width:150px;height:150px}
+ body.reading .published{margin-top:22px}
+ body.reading .archive-kicker{margin-bottom:15px}
+ body.reading .cal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.reading .format-col{order:1}body.reading .page-mark{order:2}
+}
+@media(max-width:560px){#controls{gap:4px}#controls button,#separate{padding:3px 5px;min-width:27px}#picker{width:62px}#count{min-width:42px}#separate{font-size:11px}#reader{max-width:68px;line-height:1.05}}
+@media print{
+ @page{size:1600px 900px;margin:0}
+ html,body{margin:0!important;background:white!important}
+ #controls{display:none!important}
+ #frame,#mount,#stage{height:auto!important;width:1600px!important;position:static!important;display:block!important;overflow:visible!important;transform:none!important}
+ #stage .slide{visibility:visible;display:block!important;position:relative!important;inset:auto;width:1600px!important;height:900px!important;padding:0!important;page-break-after:always;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #stage .slide:last-child{break-after:auto;page-break-after:auto}
+ .atlas-figure .print-atlas{display:block}.atlas-figure .screen-atlas{display:none}
+}
+/* Let the longest story dictate the type scale, not the individual slide. */
+.idea-copy p{font-size:18px;line-height:1.2}
+.idea-copy p+p{margin-top:8px}
+.mechanic-copy,.hero-panel{top:678px}
+.mechanic-copy p{font-size:19px;line-height:1.19}
+.hero-panel .hero-row p{font-size:17px;line-height:1.16}
+.hero-panel .hero-row+.hero-row{margin-top:7px}
+.hero-panel h3{font-size:18px;line-height:21px}
+.cover-copy p{font-size:22px;line-height:1.26}
+.page-mark{bottom:17px}
+
+.idea-copy{left:52px;width:360.5px;}
+.mechanic-copy{left:52px;width:739px;}
+.hero-panel{left:809px;width:739px;}
+.format-col{left:809px;width:739px;}
+.mag-copy,.integration{left:52px;width:549.75px;}
+.cover-head{left:52px;width:549.75px;}
+.cover-copy{left:52px;width:739px;}
+.cal-grid{left:52px;width:1496px;}
+.atlas-copy,.volume{left:52px;width:549.75px;}
+.cover-head{left:52px;width:928.25px;}
+.cover-image{left:809px;width:739px;top:195px;height:630px;--mode:contain!important;--align:center center;}
+.atlas-figure{left:619.75px;width:928.25px;top:347px;height:477px;--mode:contain!important;}
+.magazine .print-cover{left:619.75px;width:360.5px;top:194px;height:578px;--mode:contain!important;}
+.magazine .print-cover.cover-only{left:619.75px;width:549.75px;top:194px;height:578px;--mode:contain!important;}
+.magazine .print-spread{left:998.25px;width:549.75px;top:194px;height:578px;--mode:contain!important;}
+#s05 .childhood-pair.first{left:430.5px;width:360.5px;top:194px;height:450px;--mode:contain!important;--align:left top;}
+#s05 .childhood-pair.second{left:809px;width:360.5px;top:194px;height:450px;--mode:contain!important;--align:left top;}
+#s05 .childhood-doze{left:1187.5px;width:171.25px;top:194px;height:211px;--mode:contain!important;--align:left top;}
+#s05 .childhood-archive{left:1376.75px;width:171.25px;top:194px;height:166px;--mode:contain!important;--align:left top;}
+#s05 .childhood-circle{left:1187.5px;width:171.25px;top:440px;height:171px;--mode:cover!important;--align:center;}
+#s06 .lab-photo:nth-child(1){left:52px;width:360.5px;top:194px;height:490px;--mode:contain!important;--align:left top;}
+#s06 .lab-photo:nth-child(2){left:430.5px;width:360.5px;top:194px;height:490px;--mode:contain!important;--align:left top;}
+#s06 .childhood-museum{left:52px;width:360.5px;top:627px;height:195px;--mode:contain!important;--align:left top;}
+#s07 .princesses{left:430.5px;width:549.75px;top:194px;height:474px;--mode:contain!important;--align:left top;}
+#s07 .princess-second{left:998.25px;width:360.5px;top:194px;height:355px;--mode:contain!important;--align:left top;}
+#s07 .princess-detail{left:1376.75px;width:171.25px;top:405px;height:215px;--mode:contain!important;--align:left top;}
+#s08 .main-photo{left:52px;width:360.5px;top:194px;height:417px;--mode:contain!important;--align:left top;}
+#s08 .pink-inside{left:430.5px;width:360.5px;top:194px;height:405px;--mode:contain!important;--align:left top;}
+#s08 .low-left-a{left:52px;width:171.25px;top:666px;height:137px;--mode:contain!important;--align:left top;}
+#s08 .original-duet{left:241.25px;width:171.25px;top:666px;height:137px;--mode:contain!important;--align:left top;}
+#s08 .original-group{left:430.5px;width:360.5px;top:661px;height:146px;--mode:contain!important;--align:left top;}
+#s10 .math-hero{left:430.5px;width:739px;top:194px;height:474px;--mode:contain!important;--align:left top;}
+#s10 .math-neimark{left:1187.5px;width:360.5px;top:194px;height:300px;--mode:contain!important;--align:left top;}
+#s10 .math-denisov{left:1376.75px;width:171.25px;top:508px;height:146px;--mode:contain!important;--align:left top;}
+#s10 .math-drawing{left:1187.5px;width:171.25px;top:517px;height:136px;--mode:contain!important;--align:left top;}
+#s11 .computer-family{left:52px;width:739px;top:194px;height:348px;--mode:contain!important;--align:left top;}
+#s11 .evm-then{left:52px;width:171.25px;top:561px;height:116px;--mode:contain!important;--align:left top;}
+#s11 .evm-group{left:241.25px;width:360.5px;top:561px;height:116px;--mode:contain!important;--align:left top;}
+#s11 .evm-now{left:619.75px;width:171.25px;top:561px;height:116px;--mode:contain!important;--align:left top;}
+#s11 .industry-mini.mini-1{left:52px;width:171.25px;top:705px;height:122px;--mode:contain!important;--align:left top;}
+#s11 .industry-mini.mini-2{left:241.25px;width:171.25px;top:705px;height:122px;--mode:contain!important;--align:left top;}
+#s11 .industry-mini.mini-3{left:430.5px;width:171.25px;top:705px;height:122px;--mode:contain!important;--align:left top;}
+#s11 .industry-main{left:809px;width:739px;top:644px;height:184px;--mode:contain!important;--align:left top;}
+#s13 .main-photo{left:430.5px;width:739px;top:194px;height:473px;--mode:contain!important;--align:left top;}
+#s13 .map-stop{left:1187.5px;width:360.5px;top:325px;height:248px;--mode:contain!important;--align:left top;}
+#s14 .main-photo{left:52px;width:739px;top:194px;height:410px;--mode:contain!important;--align:left top;}
+#s14 .excursion-small{left:430.5px;width:360.5px;top:623px;height:198px;--mode:contain!important;--align:left top;}
+#s16 .main-photo{left:430.5px;width:360.5px;top:194px;height:470px;--mode:contain!important;--align:left top;}
+#s16 .underwater{left:809px;width:360.5px;top:194px;height:462px;--mode:contain!important;--align:left top;}
+#s16 .lake-context{left:1187.5px;width:360.5px;top:333px;height:269px;--mode:contain!important;--align:left top;}
+#s17 .main-photo{left:52px;width:739px;top:194px;height:608px;--mode:contain!important;--align:left top;}
+#s19 .main-photo{left:430.5px;width:928.25px;top:194px;height:474px;--mode:contain!important;--align:left top;}
+#s20 .essay-wide{left:52px;width:549.75px;top:240px;height:412px;--mode:contain!important;--align:left top;}
+#s20 .essay-detail{left:619.75px;width:171.25px;top:240px;height:167px;--mode:contain!important;--align:left top;}
+#s20 .essay-end{left:619.75px;width:171.25px;top:430px;height:261px;--mode:contain!important;--align:left top;}
+.slide figcaption.visible-caption{display:block;margin-top:8px;font-size:16px;line-height:1.22;color:var(--muted)}
+.slide figure:has(> .visible-caption) img,.slide figure:has(> .visible-caption) .figure-destination{width:auto;max-width:100%;height:auto;max-height:100%}
+.slide figure:has(> .visible-caption) .figure-destination img{max-height:var(--caption-image-height,578px)}
+.magazine .print-cover.cover-only:has(> .visible-caption){left:809px;top:195px;width:739px;height:630px;--caption-image-height:560px}
+.magazine .cover-only .figure-destination{display:flex;justify-content:center}
+.magazine .cover-only .visible-caption{text-align:center}
+:is(#s04,#s09) .mag-copy{width:739px}
+#s04 .mag-copy>p{font-size:27px;line-height:1.25}
+#s09 .mag-copy>p{font-size:32px;line-height:1.25}
+#s16 figcaption.visible-caption,#s17 figcaption.visible-caption{font-size:15px;color:#62676c}
+@media screen{
+  body.reading .slide figure:has(> .visible-caption) img{max-height:65vh}
+  body.reading :is(#s04,#s09) .mag-copy>p{font-size:21px}
+}
+
+/* Keep each cover and its caption in a column of the same width. */
+#s04 .cover-only{--cover-ratio:calc(435 / 548)}
+#s09 .cover-only{--cover-ratio:calc(1042 / 1350)}
+:is(#s04,#s09) .cover-only .figure-destination,
+:is(#s04,#s09) .cover-only .visible-caption{
+  width:min(100%, calc(560px * var(--cover-ratio)));
+  margin-inline:auto;
+}
+:is(#s04,#s09) .cover-only .figure-destination img{width:100%;max-height:none}
+#s16 .main-photo:has(> .visible-caption){width:min(360.5px, calc(470px * 900 / 1286))}
+#s16 .main-photo:has(> .visible-caption) img{width:100%;height:auto}
+#s16 .main-photo .visible-caption{
+  position:absolute;
+  inset:auto 8px 10px;
+  margin:0;
+  text-align:center;
+}
+@media screen{
+  body.reading :is(#s04,#s09) .cover-only .figure-destination,
+  body.reading :is(#s04,#s09) .cover-only .visible-caption{
+    width:min(100%, calc(65vh * var(--cover-ratio)), calc(560px * var(--cover-ratio)));
+  }
+  body.reading #s16 .main-photo:has(> .visible-caption){
+    width:min(100%, calc(65vh * 900 / 1286), calc(470px * 900 / 1286))!important;
+  }
+}
+
+@media screen{
+  body:not(.reading) #s12 .mag-copy>p{font-size:20px}
+  body:not(.reading) #s16 .idea-copy>p{font-size:17px}
+}
+@media print{
+  #s12 .mag-copy>p{font-size:20px}
+  #s16 .idea-copy>p{font-size:17px}
+}
+</style><!--Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Liberation Fonts
+Source: https://github.com/liberationfonts
+
+Files: *
+Copyright:
+ Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine.
+ Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
+License: SIL-OFL-1.1
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+ .
+ This license is copied below, and is also available with a FAQ at:
+ http://scripts.sil.org/OFL
+ .
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ .
+ PREAMBLE The goals of the Open Font License (OFL) are to stimulate
+ worldwide development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves.
+ The fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works.  The fonts and derivatives,
+ however, cannot be released under any other type of license.  The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+ .
+ .
+ .
+ DEFINITIONS
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such.
+ This may include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to, deleting,
+ or substituting ? in part or in whole ?
+ any of the components of the Original Version, by changing formats or
+ by porting the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+ .
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components,in
+    Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+    redistributed and/or sold with any software, provided that each copy
+    contains the above copyright notice and this license. These can be
+    included either as stand-alone text files, human-readable headers or
+    in the appropriate machine-readable metadata fields within text or
+    binary files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+    Name(s) unless explicit written permission is granted by the
+    corresponding Copyright Holder. This restriction only applies to the
+    primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+    Software shall not be used to promote, endorse or advertise any
+    Modified Version, except to acknowledge the contribution(s) of the
+    Copyright Holder(s) and the Author(s) or with their explicit written
+    permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+    be distributed entirely under this license, and must not be distributed
+    under any other license. The requirement for fonts to remain under
+    this license does not apply to any document created using the Font
+    Software.
+ .
+ .
+ .
+ TERMINATION
+ This license becomes null and void if any of the above conditions are not met.
+ .
+ .
+ .
+ DISCLAIMER
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.  IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
+ DEALINGS IN THE FONT SOFTWARE.
+ .
+
+Files: debian/*
+Copyright:
+ 2008 Alan Baghumian <alan@technotux.org>
+ 2008-2018 Holger Levsen <holger@debian.org>
+ 2009-2012 Christian Perrier <bubulle@debian.org>
+ 2011-2023 Fabian Greffrath <fabian@debian.org>
+ 2018 Rene Engelhard <rene@debian.org>
+License: GPL-2+
+ This package is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ This package is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program. If not, see <https://www.gnu.org/licenses/>
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License version 2 can be found in "/usr/share/common-licenses/GPL-2".
+--><style id="nn-volume-table">
+#s02 .atlas-copy p{font-size:18px!important;line-height:1.18!important}
+#s02 .atlas-copy p+p{margin-top:4px!important}
+#s02 .atlas-copy h2{font-size:22px!important;line-height:1.12!important}
+#s02 .nn-materials{top:665px;padding-top:6px}
+#s02 .nn-materials h2{color:var(--blue);font-size:20px;margin:0 0 3px;line-height:1.02}
+#s02 .nn-materials table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.12}
+#s02 .nn-materials th,#s02 .nn-materials td{text-align:left;padding:1px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+#s02 .nn-materials th:first-child{padding-left:0;width:53%}
+#s02 .nn-materials th:not(:first-child),#s02 .nn-materials td{text-align:right}
+#s02 .nn-materials tbody th{font-weight:400}
+#s02 .nn-materials tfoot{font-weight:700;color:var(--blue)}
+#s02 .nn-materials p{font-size:14px;margin:5px 0 0}
+body.reading #s02 .nn-materials{margin-top:1rem;overflow-x:auto}
+</style><style>#s02 .atlas-copy{top:345px}
+#s02 .atlas-copy h2{font-size:26px!important;margin-bottom:12px}
+#s02 .atlas-copy p{font-size:21px!important;line-height:1.25!important}
+#s02 .atlas-copy p:last-child{font-size:16px!important;margin-top:11px!important}
+#s02 .nn-materials{top:595px}
+#s02 .atlas-jump{position:absolute;left:666px;top:797px;color:var(--blue);font-size:21px;font-weight:700}
+#s10 .archive-evm .figure-destination{height:calc(100% - 31px)}
+#s10 .archive-evm figcaption{position:absolute;bottom:2px;font-size:15px;background:var(--paper);padding:3px 7px 3px 0;text-align:left}
+#s10 .math-neimark{width:300px!important;height:374px!important}
+#s20 .published p+p{margin-top:12px}
+#s20 .archive-kicker{color:var(--blue)}
+#s14 .route-sample{position:absolute;left:52px;top:196px;width:692px;background:#edf2f3;border-top:3px solid #285875;padding:20px 30px 26px;color:#173e58}
+.nn-label{color:#315c74;text-transform:uppercase;font-weight:700;font-size:16px;letter-spacing:.12em;margin:0 0 11px}
+.route-sample h2{font-size:51px;margin:0;line-height:1}
+.route-location{font-size:21px;margin:9px 0 0}
+.route-sample svg{display:block;width:100%;height:226px;margin:10px 0}
+.route-question{font-size:26px;line-height:1.18;margin:0 0 9px;font-weight:700}
+.route-source{font-size:15px;margin:0;color:#3a5667}
+.route-track{margin-top:25px;display:flex;gap:12px;align-items:center;font-size:17px}
+.route-track span,.route-track strong{border-top:1px solid #7394a5;flex:1;padding:7px 0 0}
+.route-track strong{border-width:3px}
+#s21 .nn-map{position:absolute;left:52px;top:210px;width:820px}
+#s21 .nn-map svg{width:100%;height:auto;display:block}
+#s21 .map-summary{font-size:20px;line-height:1.2;margin:14px 0 0}
+#s21 .map-summary strong{font-size:23px;color:var(--blue)}
+#s21 .nn-point{position:absolute;left:910px;top:210px;width:638px;padding:26px 32px;border-top:3px solid #235775;background:#eaf1f3}
+#s21 .nn-point h2{font-size:56px;line-height:1;margin:0;color:#173d55}
+#s21 .point-loc{font-size:19px;margin:11px 0 20px;color:#3d6174}
+#s21 .point-row{display:grid;grid-template-columns:112px 1fr;gap:8px;border-top:1px solid #acc1cc;padding:13px 0;font-size:21px;line-height:1.16}
+#s21 .point-row strong{color:#235775}
+#s21 .point-note{color:#4a6878;font-size:16px;margin:12px 0 0}
+#s21 .nn-options{position:absolute;left:52px;right:52px;top:712px;display:grid;grid-template-columns:1fr 1fr;gap:45px;border-top:1px solid #a5b9c0;padding:16px 0 0}
+#s21 .nn-options h2{color:#235775;font-size:20px;margin:0 0 5px}
+#s21 .nn-options p{font-size:19px;line-height:1.27;margin:0;max-width:640px}
+body.reading #s02 .atlas-jump,body.reading #s14 .route-sample,body.reading #s21 :is(.nn-map,.nn-point,.nn-options){position:static!important;width:auto!important}
+body.reading #s21 .nn-options{display:block}
+body.reading #s21 .nn-options>div+div{margin-top:14px}
+@media (max-width:560px){body.reading #s21 .nn-point h2{font-size:36px}body.reading #s21 .point-row{grid-template-columns:80px 1fr;font-size:17px}body.reading .route-track{font-size:13px}}
+#s02 .nn-materials{top:657px}
+#s02 .atlas-jump{top:813px;left:668px;background:var(--paper);padding:5px 10px}
+#s10 .archive-evm figcaption{display:block}
+#s11 .evm-group{left:52px;width:430px;height:250px;top:550px}
+#s11 .evm-group .figure-destination{height:calc(100% - 19px)}
+#s11 .evm-group img{object-position:left center!important}
+#s11 .evm-group figcaption{display:block;font-size:15px;margin-top:2px}
+</style><style id="snob-wordmark-v26">
+.mast .snob-wordmark{position:absolute;display:block;top:-3px;left:0;width:86px;height:26px;object-fit:contain;object-position:left center}
+.mast>p{padding-left:106px}
+body.reading .mast .snob-wordmark{top:0}
+body.reading .mast{position:relative!important}
+#s14 .route-sample{background:#f0f0f0;border-color:#242424;color:#242424}
+#s14 .route-sample .nn-label,#s14 .route-sample .route-source{color:#555}
+#s14 .route-track span,#s14 .route-track strong{border-color:#777}
+</style><style id="v27-split">.family-main{position:absolute;left:52px;top:220px;width:745px}
+.family-eyebrow{font-size:18px;text-transform:uppercase;letter-spacing:.09em;color:#496479;font-weight:700;margin:0 0 20px}
+.family-main h2{font-size:88px;line-height:.97;letter-spacing:-.063em;color:var(--blue);margin:0 0 26px}
+.family-main>p:not(.family-eyebrow){font-size:28px;line-height:1.28;margin:0 0 16px;max-width:685px}
+.family-main>a{font-size:17px}
+.family-year{position:absolute;top:224px;left:900px;width:646px;height:353px;padding:24px 31px 29px;background:#e7eef2;display:flex;flex-direction:column;justify-content:center;color:#183c57}
+.family-year strong{font-size:211px;line-height:.96;letter-spacing:-.085em}
+.family-year span{font-size:25px;font-weight:700;margin:20px 0 0 7px}
+.family-bottom,.time-summary{position:absolute;left:52px;right:52px;display:grid;gap:35px;top:672px;border-top:1px solid var(--line);padding-top:20px}
+.family-bottom{grid-template-columns:repeat(3,1fr)}
+.family-bottom h3,.time-summary h2{font-size:23px;color:var(--blue);margin:0 0 8px}
+.family-bottom p,.time-summary p{font-size:21px;line-height:1.28;max-width:590px;margin:0}
+.nn-time{position:absolute;left:52px;right:52px;top:211px}
+.time-row{display:grid;grid-template-columns:152px repeat(5,minmax(0,1fr));column-gap:12px}
+.time-row>*{min-width:0}
+.time-key{font-size:21px;color:var(--blue);font-weight:700}
+.time-key small{font-size:15px;color:#536977;font-weight:400}
+.time-dates{font-size:21px;font-weight:700;color:#273c4a;margin-bottom:13px}
+.time-print>a{border-top:2px solid #214c68;display:flex;flex-direction:column;padding:10px 7px 12px 0;min-height:131px;text-decoration:none}
+.time-print>a strong{font-size:36px;line-height:1.1;color:var(--blue)}
+.time-print>a span{font-size:21px;line-height:1.15;color:#18394d;margin:4px 0}
+.time-print>a small{font-size:15px;line-height:1.1;margin-top:auto;color:#4b6576}
+.time-print>a:hover span,.time-print>a:focus-visible span{text-decoration:underline}
+.time-digital>*{border-top:1px solid #aabdc7;padding:10px 0 0}
+.time-digital>div:not(.time-key){font-size:22px;line-height:1.15;color:#22445b}
+.time-digital span{display:block;color:#426e87;font-size:23px;line-height:1.1;margin:5px 0 4px}
+.time-atlas{align-items:center;margin-top:5px}
+.time-atlas>a{position:relative;grid-column:2/-1;display:flex;flex-wrap:wrap;column-gap:25px;align-items:baseline;background:#e7eef2;border-top:2px solid #214c68;padding:17px 61px 18px 19px;color:#183c57;text-decoration:none}
+.time-atlas>a:hover,.time-atlas>a:focus-visible{background:#dce8ed}
+.time-atlas strong{font-size:27px;line-height:1.12}
+.time-atlas span{font-size:20px;line-height:1.2}
+.time-atlas b{position:absolute;right:19px;top:17px;font-size:25px}
+.time-summary{top:674px;grid-template-columns:1fr 1fr}
+.atlas-reference{position:absolute;bottom:30px;left:52px;color:var(--blue);font-size:15px;z-index:7}
+.atlas-reference summary{cursor:pointer}
+.atlas-reference .atlas-figure{position:absolute!important;left:0!important;bottom:31px!important;top:auto!important;width:790px!important;height:475px!important;padding:7px;background:var(--paper);border:1px solid #aabdc7}
+@media print{.atlas-reference{display:none}}
+body.reading :is(.family-main,.family-year,.family-bottom,.nn-time,.time-summary,.atlas-reference){position:static!important;width:auto!important;height:auto!important}
+body.reading .family-main h2{font-size:clamp(48px,9vw,88px)}
+body.reading .family-year strong{font-size:clamp(84px,19vw,160px)}
+body.reading .family-bottom,body.reading .time-summary{grid-template-columns:1fr;gap:15px}
+body.reading .time-row{grid-template-columns:1fr;gap:8px}
+body.reading .time-print>a{min-height:auto}
+body.reading .time-dates{display:none}
+body.reading .time-atlas>a{grid-column:1/-1}
+body.reading .time-digital>div:not(.time-key){display:none}
+body.reading .atlas-reference .atlas-figure{position:static!important;width:100%!important;height:auto!important}
+</style><style id="v28-months">.m28-scroll{position:absolute;left:52px;right:52px;top:212px}
+.m28{display:grid;grid-template-columns:132px repeat(12,minmax(0,1fr));grid-template-rows:44px 154px 104px 69px;border-right:1px solid #bfced6;border-bottom:1px solid #bfced6}
+.m28>div,.m28>a{box-sizing:border-box}
+.m28-key{border-top:1px solid #bfced6;padding:11px 12px 10px 0;font-size:21px;line-height:1.12;color:var(--blue);font-weight:700}
+.m28-key small{display:block;font-size:15px;color:#536977;margin-top:5px;font-weight:400}
+.m28-cell,.m28-empty,.m28-atlas{border-left:1px solid #bfced6;border-top:1px solid #bfced6;min-width:0}
+.m28-year,.m28-month{padding:10px 0 8px;font-size:19px;font-weight:700;color:#415c6b}
+.m28-month{text-align:center;background:#f0f2ef}
+.m28-month.m28-active{color:#163e5a;background:#e1ebf0}
+.m28-print>a{color:#193d55;text-decoration:none;padding:10px 7px 2px 9px;display:block;height:100%;border-top:3px solid #204c68;background:#f4f7f7}
+.m28-print>a:hover,.m28-print>a:focus-visible{background:#e1ebf0}
+.m28-print>a small{display:block;color:#486272;font-size:15px;line-height:1.1;margin:0 0 4px}
+.m28-print>a strong{display:block;font-size:28px;line-height:1.06;margin:0 0 5px}
+.m28-print>a span{display:block;font-size:17px;line-height:1.12}
+.m28-web{position:relative;text-align:center;padding:14px 3px 0;color:#214c68;font-size:17px}
+.m28-web:has(strong){background:#f4f7f7}
+.m28-feed{position:absolute;width:1px;background:#46758d;left:50%;top:45px;bottom:0}
+.m28-feed:after{content:"";width:7px;height:7px;border-right:1px solid #46758d;border-bottom:1px solid #46758d;position:absolute;left:-3px;bottom:5px;transform:rotate(45deg)}
+.m28-atlas{grid-column:4/-1;position:relative;background:#dce9ee;border-top:2px solid #284f66;display:flex;gap:22px;align-items:center;padding:0 52px 0 16px;text-decoration:none;color:#183c57}
+.m28-atlas strong{font-size:24px}
+.m28-atlas span{font-size:18px}
+.m28-atlas b{position:absolute;top:21px;right:19px;font-size:23px}
+.m28-atlas:hover,.m28-atlas:focus-visible{background:#cfdee6}
+.m28-note{position:absolute;left:52px;top:590px;color:#4e6674;font-size:16px}
+#s03 .time-summary{top:660px}
+body.reading .m28-scroll{position:static;width:100%;overflow-x:auto}
+body.reading .m28{min-width:1390px}
+body.reading .m28-note{position:static;margin:0}
+.m28{grid-template-rows:40px 130px 87px 58px 68px}
+.m28-key{padding-top:8px}
+.m28-year,.m28-month{padding-top:8px}
+.m28-atlas b{top:16px}
+.m28-feed{top:41px}
+.m28-week-key{font-size:17px;line-height:1.03}
+.m28-week-key small{font-size:13px;margin-top:4px}
+.m28-week{display:flex;align-items:center;justify-content:center;color:#244759}
+.m28-week span{border:1px solid #abc0ca;border-radius:3px;background:#f0f4f5;padding:5px 9px;font-size:15px;font-weight:700}
+.m28-note{top:606px}
+#s03 .time-summary{top:666px}
+</style><style id="v29-atlas">
+.m28{grid-template-columns:132px repeat(13,minmax(0,1fr))}
+.m28-month.m29-origin{background:#d5e3ea;color:#173e58}
+.m28-atlas{grid-column:2/-1}
+.m28-print>a{padding-left:7px;padding-right:3px}
+.m28-print>a span{font-size:16px}
+body.reading .m28{min-width:1496px}
+</style><style>
+#s10 .family-computing .figure-destination,#s10 .family-computing img{height:calc(100% - 30px)}
+#s10 .family-computing figcaption{display:block;position:absolute;bottom:3px;font-size:15px}
+#s11 .archive-evm{left:52px;top:545px;width:365px;height:275px;--mode:contain!important}
+#s11 .archive-evm .figure-destination{height:calc(100% - 38px)}
+#s11 .archive-evm img{object-position:left top!important}
+#s11 .archive-evm figcaption{display:block;position:absolute;bottom:1px;font-size:14px;line-height:1.2}
+#s11 .evm-group{left:440px;top:545px;width:296px;height:210px}
+#s21 .atlas-visuals{display:grid;grid-template-columns:1fr 228px;gap:14px;align-items:start}
+#s21 .atlas-preview-visible{position:relative;margin:0;width:100%;height:350px;background:#eeefeb}
+#s21 .atlas-preview-visible .print-atlas{display:none}
+@media print{#s21 .atlas-preview-visible .print-atlas{display:block}#s21 .atlas-preview-visible .screen-atlas{display:none}}
+#s21 .atlas-preview-visible img{width:100%;height:100%;object-fit:contain}
+#s21 .atlas-mini{background:#f0f0ee;padding:8px;color:#263845}
+#s21 .atlas-mini>p{font-size:15px;font-weight:700;margin:0 0 5px}
+body.reading #s21 .atlas-visuals{grid-template-columns:1fr}
+body.reading #s10 .family-computing figcaption,body.reading #s11 .archive-evm figcaption{position:static}
+
+/* Подписи к примерам на журнальных слайдах стоят на линии описания выпуска. */
+.magazine .example-label{position:absolute;top:194px;left:809px;width:739px;margin:0}
+#s12.magazine .example-label{left:619.75px;width:928.25px}
+:is(#s04,#s09).magazine .print-cover.cover-only{top:234px;height:588px;--caption-image-height:510px}
+#s12.magazine .print-cover,#s12.magazine .print-spread{top:234px;height:538px;--caption-image-height:480px}
+#s05 .idea-copy>p,#s10 .idea-copy>p{font-size:22px;line-height:1.23}
+body.reading .magazine .example-label{position:static;margin:0 0 10px;width:100%}
+
+/* Обновления компоновки примеров и визуализаций. */
+:is(#s15,#s18).magazine .example-label{left:619.75px;width:928.25px}
+:is(#s15,#s18).magazine .print-cover,:is(#s15,#s18).magazine .print-spread{top:234px;height:538px;--caption-image-height:480px}
+#s08 :is(.low-left-a,.original-duet,.original-group){top:635px;height:172px}
+#s11 .archive-evm,#s11 .evm-group{top:545px;width:365px;height:275px}
+#s11 .archive-evm{left:52px}
+#s11 .evm-group{left:440px}
+#s11 .archive-evm .figure-destination,#s11 .evm-group .figure-destination{height:230px}
+#s11 .archive-evm img,#s11 .evm-group img{object-fit:cover!important;object-position:center center!important}
+.slide .visual-example-label{position:absolute;top:194px;margin:0}
+#s16 .visual-example-label{left:430.5px;width:739px}
+#s16 .main-photo{top:232px;height:430px}
+#s16 .underwater{top:232px;height:424px}
+#s17 .visual-example-label{left:52px;width:739px}
+#s17 .main-photo{top:232px;height:570px}
+body.reading .slide .visual-example-label{position:static;width:100%;margin:0 0 12px}
+
+/* Точечная компоновка архивных фотографий и подписей. */
+#s06 .lab-photo:nth-child(2){top:328px;height:360.5px}
+#s06 .childhood-museum{top:562px;width:360.5px;height:259px;--mode:cover!important;--align:center center!important}
+#s07 .princess-detail{left:1359px;width:189px;top:442px;height:189px}
+#s08 :is(.low-left-a,.original-duet,.original-group){top:623px;height:190px}
+:is(#s04,#s09).magazine .example-label{text-align:center}
+
+/* Выравнивание архивных изображений на слайдах 10, 11 и 20. */
+#s10 .math-neimark{top:313px;height:207px!important}
+#s11 .computer-family{left:165px;width:523px;top:194px;height:348px}
+#s11 .archive-evm,#s11 .evm-group{top:560px;width:330px;height:250px}
+#s11 .archive-evm{left:70px}
+#s11 .evm-group{left:452px}
+#s11 .archive-evm .figure-destination,#s11 .evm-group .figure-destination{height:205px}
+#s20 .essay-wide,#s20 .essay-detail{top:270px}
+#s20 .essay-end{top:460px}
+
+/* Слайд 6: референс следует за форматами, ниже — семь предварительных героев. */
+#s06 .published{position:static;margin-top:12px;padding-top:10px}
+#s06 .participants-panel{margin-top:15px;border-top:1px solid var(--line);padding-top:10px}
+#s06 .participants-panel h2{margin:0 0 7px}
+#s06 .participants-note{font-size:15px;line-height:1.17;color:var(--ink);margin:0 0 12px;max-width:710px}
+#s06 .participants-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:start}
+#s06 .participant-card{position:static;width:100%;height:auto;text-align:center;margin:0;min-width:0}
+#s06 .participant-card .portrait{width:80px;height:80px;margin:0 auto 7px;overflow:hidden;border-radius:50%;background:#e7e7e5}
+#s06 .participant-card .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:grayscale(1)}
+#s06 .participant-card figcaption{display:block;color:var(--ink);font-size:12px;line-height:1.12}
+#s06 .participant-card figcaption strong{display:block;font-size:13px;line-height:1.13;font-weight:700}
+#s06 .participant-card figcaption span{display:block;margin-top:3px;color:var(--muted)}
+body.reading #s06 .participants-grid{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:18px}
+
+/* Слайд 6: крупные участники в нижней полосе, фотографии уменьшены. */
+#s06 .format-copy p{font-size:20px;line-height:1.2}
+#s06 .format-copy p+p{margin-top:9px}
+#s06 .published a{font-size:17px;line-height:1.2}
+#s06 .lab-photo:nth-child(1){left:52px;top:194px;width:250px;height:170px}
+#s06 .lab-photo:nth-child(2){left:390px;top:228px;width:300px;height:300px}
+#s06 .childhood-museum{left:52px;top:370px;width:250px;height:160px;--mode:cover!important}
+#s06 .participants-panel{position:absolute;left:52px;top:538px;width:1496px;margin:0;border-top:1px solid var(--line);padding-top:10px}
+#s06 .participants-panel h2{margin:0 0 7px}
+#s06 .participants-note{font-size:18px;line-height:1.2;margin:0 0 10px;max-width:none}
+#s06 .participants-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;padding-top:26px}
+#s06 .participant-card .portrait{width:128px;height:128px;margin:0 auto 6px}
+#s06 .participant-card figcaption{font-size:13px;line-height:1.08}
+#s06 .participant-card figcaption strong{font-size:15px;line-height:1.12}
+body.reading #s06 .participants-panel{position:static;width:100%;margin-top:24px}
+</style><style>
+.nn-numbers{position:absolute;inset:187px 52px auto;font-family:inherit;color:var(--ink)}
+.nn-numbers .nn-lead{font-size:27px;margin:0 0 26px}
+.nn-numbers table{width:100%;border-collapse:collapse;font-size:23px;font-variant-numeric:tabular-nums}
+.nn-numbers th,.nn-numbers td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.nn-numbers th:first-child{text-align:left;padding-left:0}
+.nn-numbers thead th{font-size:17px;vertical-align:bottom}
+.nn-numbers tbody tr:last-child{background:#f1f1f1;font-weight:700}
+.nn-numbers tbody tr:last-child th:first-child{padding-left:10px}
+.nn-foot{font-size:17px;color:var(--muted);margin:12px 0 17px}
+.nn-choice{border-top:1px solid var(--line);padding-top:12px}
+.nn-choice h2{font-size:23px;color:var(--blue);margin:0 0 7px}.nn-choice p{font-size:18px;margin:7px 0 0;line-height:1.35}.nn-choice ol{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 16px;margin:0;padding-left:23px;font-size:19px;line-height:1.33}.nn-choice li{padding-left:2px}.nn-choice a{color:var(--ink)}
+body.reading .nn-numbers{position:static}body.reading .nn-table-wrap{overflow-x:auto}
+@media print{body.reading .nn-numbers{position:absolute}}
+</style><style id="v42-timeline">
+#s03 .m28{grid-template-rows:40px 124px 108px 58px 64px}
+#s03 .m28-web.m28-has-ideas{background:#f4f7f7;text-align:left;padding:5px 5px 14px}
+#s03 .m28-has-ideas a{display:block;position:relative;z-index:1;font-size:14px;line-height:1.12;font-weight:700;color:var(--blue);text-decoration:none;overflow-wrap:normal}
+#s03 .m28-has-ideas a+a{border-top:1px solid var(--line);padding-top:4px;margin-top:4px}
+#s03 .m28-has-ideas a:hover,#s03 .m28-has-ideas a:focus-visible{text-decoration:underline}
+#s03 .m28-issue-format{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+#s03 .m28-has-ideas .m28-feed{top:auto;height:12px}
+#s03 .m28-note{top:618px}
+#s03 .time-summary{top:670px}
+</style></head><body><main id="frame"><div id="mount"><div id="stage"><section class="slide front v4" id="s01" aria-label="Слайд 1" data-title="По настоящему"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Годовая редакционная программа | 2027</p><h1>Нижний Новгород × «Сноб»</h1></header><div class="cover-head">По настоящему</div><div class="cover-copy"><p>«По-настоящему» — это не только про аутентичность места, но и про воспоминания, к которым хочется возвращаться. В детстве мы путешествовали с родителями, гостили у бабушек и дедушек, узнавали семейные истории и впервые открывали для себя культуру родной страны. С возрастом многое забывается, но путешествие может вернуть эти ощущения. Нижегородская область приглашает снова пройти знакомыми маршрутами, показать любимые места своим детям и создать новые семейные воспоминания.</p><p>Здесь личные истории переплетаются с культурной памятью страны. Хохлома, Болдино, Дивеево, Светлояр, Чкалов — за каждым местом стоят традиции, легенды и судьбы людей, которые хочется узнавать и передавать следующим поколениям. Главная идея кампании — показать, что путешествие по Нижегородской области становится возвращением к детству, семейным ценностям и культурным истокам. Именно здесь всё это можно почувствовать по-настоящему.</p></div><figure class="cover-image" style="--focal:50% 50%;--mode:contain"><img alt="Трое детей в зимнем пейзаже: двое бегут с санками, третий смотрит через бинокль на карту Нижегородской области." src="../shared-assets/b27ecd266d45f37df366084a54a13be94a5142d8c0d5835ee4b57acb3c6f9a74.jpg"></figure><div class="page-mark"><span>01 / 22</span></div></section><section class="slide v4 family-capital" id="s02" aria-label="Слайд 2" data-title="Семейная столица России"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Нижний Новгород × «Сноб»</p><h1>Семейная столица России</h1></header>
+<div class="family-main"><p class="family-eyebrow">Почему Нижний Новгород и почему сейчас</p><h2>По области<br>вместе с детьми</h2><p>В 2027 году Нижний Новгород носит статус Семейной столицы России. «Сноб» предлагает открыть для семей всю область: вспомнить места своего детства и выбрать, что показать детям.</p><a href="https://mintrud.gov.ru/social/social/1396" rel="noopener" target="_blank">Подтверждение статуса · Минтруд России</a></div>
+<div class="family-year"><strong>2027</strong><span>Нижний Новгород</span></div>
+<div class="family-bottom"><article><h3>Вспомнить</h3><p>Открыть семейный альбом и услышать истории о местах детства.</p></article><article><h3>Посмотреть глазами ребёнка</h3><p>Пройти первую экскурсию по карте, которую нарисовал ребёнок.</p></article><article><h3>Выбрать поездку</h3><p>Найти в Атласе место, историю о нём и сведения для маршрута.</p></article></div><div class="page-mark"><span>02 / 22</span></div></section><section class="slide v4 new-timeline" id="s03" aria-label="Слайд 3" data-title="Таймлайн программы"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Годовая программа · 2027</p><h1>Таймлайн программы</h1></header>
+<div class="m28-scroll" role="region" aria-label="Таймлайн на 12 месяцев" tabindex="0"><div class="m28"><div class="m28-key m28-year">Месяцы</div><div class="m28-cell m28-month m29-origin" data-month="0" aria-label="Декабрь 2026">Дек ’26</div><div class="m28-cell m28-month" data-month="1" aria-label="Январь">Янв</div><div class="m28-cell m28-month" data-month="2" aria-label="Февраль">Фев</div><div class="m28-cell m28-month m28-active" data-month="3" aria-label="Март">Мар</div><div class="m28-cell m28-month" data-month="4" aria-label="Апрель">Апр</div><div class="m28-cell m28-month" data-month="5" aria-label="Май">Май</div><div class="m28-cell m28-month m28-active" data-month="6" aria-label="Июнь">Июн</div><div class="m28-cell m28-month" data-month="7" aria-label="Июль">Июл</div><div class="m28-cell m28-month m28-active" data-month="8" aria-label="Август">Авг</div><div class="m28-cell m28-month" data-month="9" aria-label="Сентябрь">Сен</div><div class="m28-cell m28-month m28-active" data-month="10" aria-label="Октябрь">Окт</div><div class="m28-cell m28-month" data-month="11" aria-label="Ноябрь">Ноя</div><div class="m28-cell m28-month m28-active" data-month="12" aria-label="Декабрь">Дек</div>
+<div class="m28-key">Принт<small>5 выпусков</small></div><div class="m28-cell m28-print" data-month="0"></div><div class="m28-cell m28-print" data-month="1"></div><div class="m28-cell m28-print" data-month="2"></div><div class="m28-cell m28-print" data-month="3"><a href="#s04"><small>22 мар</small><strong>№118</strong><span>Долго и счастливо</span></a></div><div class="m28-cell m28-print" data-month="4"></div><div class="m28-cell m28-print" data-month="5"></div><div class="m28-cell m28-print" data-month="6"><a href="#s09"><small>14 июн</small><strong>№119</strong><span>Послезавтра / Это красиво</span></a></div><div class="m28-cell m28-print" data-month="7"></div><div class="m28-cell m28-print" data-month="8"><a href="#s12"><small>30 авг</small><strong>№120</strong><span>Знание</span></a></div><div class="m28-cell m28-print" data-month="9"></div><div class="m28-cell m28-print" data-month="10"><a href="#s15"><small>29 окт</small><strong>№121</strong><span>Города и веси</span></a></div><div class="m28-cell m28-print" data-month="11"></div><div class="m28-cell m28-print" data-month="12"><a href="#s18"><small>20 дек</small><strong>№122</strong><span>Династии</span></a></div>
+<div class="m28-key">Диджитал<small>Идеи на выбор<br>snob.ru</small></div><div class="m28-cell m28-web" data-month="0"></div><div class="m28-cell m28-web" data-month="1"></div><div class="m28-cell m28-web" data-month="2"></div><div class="m28-cell m28-web m28-has-ideas" data-month="3"><a href="#s05">Дорога в детство</a><a href="#s07">Старые сказки по-новому</a><span class="m28-feed" aria-hidden="true"></span></div><div class="m28-cell m28-web" data-month="4"></div><div class="m28-cell m28-web" data-month="5"></div><div class="m28-cell m28-web m28-has-ideas" data-month="6"><a href="#s10">Места, где создавали будущее</a><span class="m28-feed" aria-hidden="true"></span></div><div class="m28-cell m28-web" data-month="7"></div><div class="m28-cell m28-web m28-has-ideas" data-month="8"><a href="#s13">Первая экскурсия</a><span class="m28-feed" aria-hidden="true"></span></div><div class="m28-cell m28-web" data-month="9"></div><div class="m28-cell m28-web m28-has-ideas" data-month="10"><a href="#s16">В детстве до сказки рукой подать</a><span class="m28-feed" aria-hidden="true"></span></div><div class="m28-cell m28-web" data-month="11"></div><div class="m28-cell m28-web m28-has-ideas" data-month="12"><a href="#s19">Отцы и дети</a><small class="m28-issue-format">«Сбойка мнений»<br>с фотогалереей</small><span class="m28-feed" aria-hidden="true"></span></div>
+<div class="m28-key m28-atlas-key">Атлас</div>
+<a class="m28-atlas" href="#s21"><strong>Атлас Нижегородской области</strong><span>С декабря 2026 · материалы пополняются в 2027</span><b aria-hidden="true">↗</b></a>
+<div class="m28-key m28-week-key">Неделя со<br>«Снобом»<small>12 выпусков</small></div><div class="m28-cell m28-week" data-month="0"></div><div class="m28-cell m28-week" data-month="1" aria-label="Январь: выпуск 1"><span>№01</span></div><div class="m28-cell m28-week" data-month="2" aria-label="Февраль: выпуск 2"><span>№02</span></div><div class="m28-cell m28-week" data-month="3" aria-label="Март: выпуск 3"><span>№03</span></div><div class="m28-cell m28-week" data-month="4" aria-label="Апрель: выпуск 4"><span>№04</span></div><div class="m28-cell m28-week" data-month="5" aria-label="Май: выпуск 5"><span>№05</span></div><div class="m28-cell m28-week" data-month="6" aria-label="Июнь: выпуск 6"><span>№06</span></div><div class="m28-cell m28-week" data-month="7" aria-label="Июль: выпуск 7"><span>№07</span></div><div class="m28-cell m28-week" data-month="8" aria-label="Август: выпуск 8"><span>№08</span></div><div class="m28-cell m28-week" data-month="9" aria-label="Сентябрь: выпуск 9"><span>№09</span></div><div class="m28-cell m28-week" data-month="10" aria-label="Октябрь: выпуск 10"><span>№10</span></div><div class="m28-cell m28-week" data-month="11" aria-label="Ноябрь: выпуск 11"><span>№11</span></div><div class="m28-cell m28-week" data-month="12" aria-label="Декабрь: выпуск 12"><span>№12</span></div>
+</div></div><p class="m28-note">Идеи на выбор стоят под выпусками. Даты выхода онлайн согласуем отдельно. <a href="#s22">Медиаплан в цифрах →</a></p><div class="time-summary"><div><h2>Полный пакет</h2><p>6 идей на выбор. При выборе всех шести — 28 полос (14 разворотов).<br>Сборка и запуск Атласа, 6 онлайн-версий и анонсы.<br>12 выпусков «Недели со „Снобом“» — афиша Нижнего Новгорода.</p></div><div><h2>Отдельно согласуем</h2><p>Показ Атласа на премии «<a href="https://snob.ru/made-in-russia/2026/" target="_blank" rel="noopener">Сделано в России</a>», выставку, экскурсии, аудиоспектакль и размещение у партнёра.</p></div></div>
+<div class="page-mark"><span>03 / 22</span></div></section><section class="slide magazine v4" id="s04" aria-label="Слайд 4" data-title="Долго и счастливо"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №118 · 22 марта 2027</p><h1>Долго и счастливо</h1></header><h2 class="example-label">Пример реализованного проекта</h2><div class="mag-copy"><h2>Описание выпуска</h2><p>Фраза «жили долго и счастливо» обычно становится финалом сказок и означает, что все трудности позади, а дальше герои просто живут хорошо, и рассказывать об этом уже нечего. Мы же попробуем разобраться, из чего на самом деле состоит «долго и счастливо».</p><p>Долгая жизнь — это сколько в годах? А что вообще означает «счастливая»? Как сбалансировано поддерживать ментальное и физическое здоровье, развивать себя, карьеру, личные связи и отношения? Обсуждаем, как на самом деле жить долго и счастливо, с учеными, людьми искусства, специалистами в области well-being, философами и просто счастливыми людьми.</p></div><aside class="integration"><h2>Идеи на выбор</h2><p><a href="#s05"><strong>Дорога в детство</strong></a><span>Семейный фотоальбом</span></p><p><a href="#s07"><strong>Старые сказки по-новому</strong></a><span>Журнальная фэшн-съёмка</span></p></aside><figure class="detail print-cover cover-only" style="--focal:50% 50%;--mode:contain"><a class="figure-destination" href="https://snob.ru/magazine/116/" target="_blank" rel="noopener" aria-label="«Сноб» №116. «Искатели». Обложка."><img alt="«Сноб» №116. «Искатели». Обложка." src="../shared-assets/51caefc45caf304681bc834ad024df9f6451b63392391cf299486f51822c97ac.jpg"></a><figcaption class="visible-caption"><a href="https://snob.ru/magazine/116/" target="_blank" rel="noopener">Журнал «Сноб», специальный выпуск «Искатели»</a>, посвященный науке как новой культурной силе.</figcaption></figure><div class="page-mark"><span>04 / 22</span></div></section><section class="slide matter v4 concept piece-2" id="s05" aria-label="Слайд 5" data-title="Дорога в детство"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №118 · 22 марта 2027</p><h1>Идея 1. Дорога в детство</h1></header><div class="text-block idea-copy"><h2>Идея</h2><p>Герои номинаций премии «<a href="https://snob.ru/made-in-russia/2026/" target="_blank" rel="noopener">Сделано в России</a>» вспоминают детство в Нижегородской области.</p><p>Каждый выбирает семейный снимок и рассказывает о доме, где вырос.</p></div><div class="text-block mechanic-copy"><h2>Как раскрываем</h2><div class="text-flow"><p>Вместе с героями смотрим семейные фотографии и письма. По одному снимку восстанавливаем день из детства: что тогда случилось и кто был рядом.</p><p>Если дома больше нет или туда нельзя вернуться, просим героя вспомнить одну деталь и рассказать, что она значит для него сегодня.</p></div></div><figure class="detail childhood-pair first" style="--focal:50% 50%;--mode:contain"><img alt="Дети в костюмах зайцев." src="../shared-assets/db4d63537b11e55adc564bc8afc0c384944e2a44454b3e576b619e7550c1fa5f.jpg"></figure><figure class="detail childhood-pair second" style="--focal:50% 50%;--mode:contain"><img alt="Ребёнок с красным бантом." src="../shared-assets/f2abfe762be57e4999ba8d6d451996cadda08115a57237ca595991c99f11e7a6.jpg"></figure><figure class="detail childhood-doze" style="--focal:50% 50%;--mode:contain"><img alt="Дети уснули в коляске." src="../shared-assets/624ee6f408741e720832151f60687e86f778e29bd15b54215afa00fc949479b1.jpg"></figure><figure class="detail childhood-archive" style="--focal:50% 50%;--mode:contain"><img alt="«Полдник». Архив семьи Станислава Мазуркевич." src="../shared-assets/6e0bd3a437654523bff6aee1ea8424d1a23011b824e8fcfaf1e0161eb190f367.jpg"></figure><figure class="detail childhood-circle" style="--focal:50% 50%;--mode:cover"><img alt="Жёлтый цветок." src="../shared-assets/354148abcbc875d268b876d10dd078445800335373ce240799e24e941944a7e1.jpg"></figure><aside class="hero-panel"><h2>Возможные герои</h2><p>Номинанты премии «<a href="https://snob.ru/made-in-russia/2026/" target="_blank" rel="noopener">Сделано в России</a>», чьё детство связано с Нижегородской областью.</p></aside><div class="page-mark"><span>05 / 22</span></div></section><section class="slide matter v4 mechanic piece-2" id="s06" aria-label="Слайд 6" data-title="Дорога в детство"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №118 · 22 марта 2027</p><h1>Идея 1. Дорога в детство</h1></header><aside class="format-col"><div class="text-block format-copy"><h2>Формат и распространение</h2><p><strong>Журнал «Сноб».</strong> 2 разворота (4 полосы) в №118 «Долго и счастливо». Публикуем семейные снимки и воспоминания героев.</p><p><strong>Сайт snob.ru.</strong> Публикуем полные интервью и дополнительные снимки из семейных архивов.</p><p><strong>Соцсети «Сноба».</strong> Публикуем кадры из альбомов, цитаты героев и анонсы.</p></div><div class="published"><h2>Референсы</h2><p><a href="https://snob.ru/news/89733/" target="_blank" rel="noopener">Маша Левина: Нижний Новгород</a></p></div></aside><div class="participants-panel"><h2>Потенциальные участники проекта</h2><p class="participants-note">Все эти герои родом из Нижнего Новгорода. Список предварительный: точное количество и финальный состав участников мы согласуем после утверждения проекта.</p><div class="participants-grid"><figure class="participant-card" title="Группа Uma2rman: Владимир и Сергей Кристовские"><div class="portrait"><img src="../shared-assets/17d9ebb81c4c647fecd8796da68ef90130d91ec53c964551dc8b95d7b858940a.jpg" alt="Владимир и Сергей Кристовские"></div><figcaption><strong>Владимир и Сергей Кристовские</strong><span>музыканты, группа «Uma2rman»</span></figcaption></figure><figure class="participant-card" title="Стендап-комик, создатель и креативный продюсер программы «Женский стендап»"><div class="portrait"><img src="../shared-assets/2941b0900247fede48329016546988111d82a40ff66726b66c9c35d722d59270.png" alt="Ирина Мягкова"></div><figcaption><strong>Ирина Мягкова</strong><span>стендап-комик, создатель и креативный продюсер «Женского стендапа»</span></figcaption></figure><figure class="participant-card" title="Актриса театра и кино"><div class="portrait"><img src="../shared-assets/9011ded0cbe1267dfda255574d770f0fa8a2e431b9a0a6a0c5415a0f92502458.png" alt="Екатерина Вилкова"></div><figcaption><strong>Екатерина Вилкова</strong><span>актриса театра и кино: «Вертинский», «Мосгаз»</span></figcaption></figure><figure class="participant-card" title="Актёр Театра имени Евгения Вахтангова и кино"><div class="portrait"><img src="../shared-assets/1746616190e0629927f91140829167c833d58cf80473b294cfd09c363347879c.jpg" alt="Андрей Ильин"></div><figcaption><strong>Андрей Ильин</strong><span>актёр Театра Вахтангова, «Каменская», «Склифосовский»</span></figcaption></figure><figure class="participant-card" title="Супермодель, актриса и основательница фонда «Обнажённые сердца»"><div class="portrait"><img src="../shared-assets/7ced4f95e3e5e0e01da11f203e09f9e17b03bc16cab30f3aedd9e691d3ed82a3.png" alt="Наталья Водянова"></div><figcaption><strong>Наталья Водянова</strong><span>супермодель, основательница фонда «Обнажённые сердца»</span></figcaption></figure><figure class="participant-card" title="Художник ленд-арта, инсталляции и графики"><div class="portrait"><img src="../shared-assets/8876e27d3d283259881f04ec26a6ccbf1fbebb85101af44553bed1df8cd1bec3.png" alt="Владимир Чернышев"></div><figcaption><strong>Владимир Чернышев</strong><span>художник, автор проекта «Загородные практики»</span></figcaption></figure><figure class="participant-card" title="Художник и действующий пожарный МЧС"><div class="portrait"><img src="../shared-assets/cd5a38593b6c60776060a23039ab913609bc22e28b731261d48c04a1f50a7118.png" alt="Илья Спич"></div><figcaption><strong>Илья Спич</strong><span>художник и пожарный МЧС, автор мурала на Окском съезде</span></figcaption></figure></div></div><div class="lab-pair image-pair"><figure class="lab-photo" style="--focal:50% 50%;--mode:contain"><img alt="«Прогулка на лодках». Горьковская область, 1974–1979. Семейный архив Т. Д." src="../shared-assets/fb574501cf7a692e11d4df47461cbd0c33f11723c58f99eaee9fc1de65fc3800.jpg"></figure><figure class="lab-photo" style="--focal:50% 50%;--mode:contain"><img alt="Подростки у воды. Псков, 2017. Дмитрий Марков, серия «#Черновик»." src="../shared-assets/50f8fdddfed54b0449024470fa713ca1faa192ef18278a6bee5cab6f634bc6d1.jpg"></figure></div><figure class="detail childhood-museum" style="--focal:50% 50%;--mode:contain"><img alt="Алик Якубович. Из серии «Пацаны». Государственный каталог Музейного фонда." src="../shared-assets/2c5bec20a3ded2212bd50b0c3bc2d8b08c9a5cb14dcaa8d985ab3258e1f5c91b.jpg"></figure><div class="page-mark"><span>06 / 22</span></div></section><section class="slide matter v4 concept piece-1" id="s07" aria-label="Слайд 7" data-title="Старые сказки по-новому"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №118 · 22 марта 2027</p><h1>Идея 2. Старые сказки по-новому</h1></header><div class="text-block idea-copy"><h2>Идея</h2><p>В детстве сказки помогали нам открывать мир: мы представляли волшебные леса, загадочные озёра и города, где происходят невероятные события. Спустя годы предлагаем вернуться к знакомым сюжетам и увидеть их по-новому — через современную моду и реальные пейзажи Нижегородской области.</p><p>Создаём авторскую фэшн-фотосессию, в которой образы русского фольклора встречаются с современными костюмами и художественной фотографией. Болдино, озеро Светлояр, Семёнов и Городец становятся пространствами, где сказка обретает узнаваемую географию. Покажем, что места, способные пробудить детское воображение, существуют не только на страницах книг.</p></div><div class="text-block mechanic-copy"><h2>Как раскрываем</h2><div class="text-flow"><p>Снимаем моделей в современных костюмах в четырёх местах Нижегородской области. В Болдине работаем с мотивами сказок А. С. Пушкина. На Светлояре передаём легенду о Китеже через свет и пейзаж в композиции.</p><p>В Семёнове используем в сет-дизайне и костюмах цвета хохломы. В фотосерии в Городце сопоставляем узоры на одежде с орнаментами на фасадах.</p></div></div><figure class="main-photo princesses" style="--focal:50% 50%;--mode:contain"><img alt="Групповой портрет в лесу." src="../shared-assets/b0614abd3aff86de019e9bf4925e72d5fb2b2ece7008f6f57c145273e43b3d03.jpg"></figure><figure class="detail princess-second" style="--focal:50% 50%;--mode:contain"><img alt="Щёлоковский хутор. Фото: Анна Володина / «Собака.ru»." src="../shared-assets/1add66bbd28c240ca30adac9366ccb30d70d3a1965ff921c325e7590ae17e916.jpg"></figure><figure class="detail princess-detail" style="--focal:50% 50%;--mode:contain"><img alt="Узорный костюм среди деревьев." src="../shared-assets/cb58c549691dea5afed5036139243f18f8c1e9ff8073b8f78619f2db7359c6aa.jpg"></figure><aside class="hero-panel"><h2>Возможные герои</h2><p>Дизайнеры Надежда Андрианова (KÍCHKA) и Ирина Шубинцева (Sœurs).</p></aside><div class="page-mark"><span>07 / 22</span></div></section><section class="slide matter v4 mechanic piece-1" id="s08" aria-label="Слайд 8" data-title="Старые сказки по-новому"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №118 · 22 марта 2027</p><h1>Идея 2. Старые сказки по-новому</h1></header><aside class="format-col"><div class="text-block format-copy"><h2>Формат и распространение</h2><p><strong>Журнал «Сноб».</strong> 2 разворота (4 полосы) в №118 «Долго и счастливо». Публикуем модную съёмку и короткие истории мест. Приглашаем нижегородских фотографов и стилистов.</p><p><strong>Сайт snob.ru.</strong> Публикуем расширенную фотогалерею. Рассказываем о местах съёмки.</p><p><strong>Соцсети «Сноба».</strong> Публикуем отдельные кадры, истории мест и анонсы.</p></div><div class="published"><h2>Референсы</h2><p><a href="https://snob.ru/art/temnye-materii-v-samyi-temnyi-den-goda-fotoistoriia-snoba/?ysclid=mljnhrt8vk127868767" target="_blank" rel="noopener">Темные материи в самый темный день года: фотоистория «Сноба»</a></p></div></aside><figure class="main-photo" style="--focal:50% 50%;--mode:contain"><img alt="Фактура ткани в боковом свете. Фото: Анна Володина / «Собака.ru»." src="../shared-assets/9142d862ce15515fb4618cb2417d93f66457ed8480182b4fc76219e6daf9efd0.jpg"></figure><figure class="detail low-left-a" style="--focal:50% 50%;--mode:contain"><img alt="Резьба Щёлоковского хутора. Фото: Анна Володина." src="../shared-assets/ec345c63d258d46fca04c4de9249763edd79fb087c44f166f80fe65fb2dde77a.jpg"></figure><figure class="detail original-duet" style="--focal:50% 50%;--mode:contain"><img alt="Два персонажа в орнаментированных костюмах." src="../shared-assets/fedb05c145573a6795c057f32d0ad2059162157715dcfd504e67070f71e0254a.jpg"></figure><figure class="detail original-group" style="--focal:50% 50%;--mode:contain"><img alt="Групповой портрет на Щёлоковском хуторе. Фото: Анна Володина / «Собака.ru»." src="../shared-assets/f1209029596992af1a93e9948e67eb2bf249bbbfdd91680473e1b4f5418f3139.jpg"></figure><figure class="detail pink-inside" style="--focal:50% 50%;--mode:contain"><img alt="Рождественская улица. Фото: Александр Гордеев / «НН.Собака.ru»." src="../shared-assets/406eaca2b136896f77073a8589d8d1577811280971b09fd0ea1b79a6ba205bbd.jpg"></figure><div class="page-mark"><span>08 / 22</span></div></section><section class="slide magazine v4" id="s09" aria-label="Слайд 9" data-title="Послезавтра / Это красиво"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №119 · 14 июня 2027</p><h1>Послезавтра / Это красиво</h1></header><h2 class="example-label">Пример реализованного проекта</h2><div class="mag-copy"><h2>Описание выпуска</h2><p>Понятие красоты возникает на стыке свойств предмета и нашего восприятия. В летнем номере говорим о том, что кажется нам красивым и почему. Показываем, как по-разному видят красоту фотографы, герои интервью и авторы рассказов.</p></div><aside class="integration"><h2>Идеи на выбор</h2><p><a href="#s10"><strong>Места, где создавали будущее</strong></a><span>Визуальное исследование</span></p></aside><figure class="detail print-cover cover-only" style="--focal:50% 50%;--mode:contain"><a class="figure-destination" href="https://snob.ru/magazine/105/" target="_blank" rel="noopener" aria-label="«Сноб» №105. «Дорога» × РЖД. Обложка."><img alt="«Сноб» №105. «Дорога» × РЖД. Обложка." src="../shared-assets/e21599550b8d1dc3643f7474a8ce83826b0120f6909fa27ce6d6e44e9137595c.jpg"></a><figcaption class="visible-caption"><a href="https://snob.ru/magazine/105/" target="_blank" rel="noopener">Журнал «Сноб», выпуск «Дорога»</a>, посвященный пути как состоянию человека и общества.</figcaption></figure><div class="page-mark"><span>09 / 22</span></div></section><section class="slide matter v4 concept piece-3" id="s10" aria-label="Слайд 10" data-title="Места, где создавали будущее"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №119 · 14 июня 2027</p><h1>Идея 3. Места, где создавали будущее</h1></header><div class="text-block idea-copy"><h2>Идея</h2><p>Рассказываем, как в Горьковском университете начали работать с ЭВМ. В центре истории Юрий Неймарк и программистка Зинаида Баталова, работавшая на машине ГИФТИ.</p><p>Материал выходит в рубрике «Русский интеллект».</p></div><div class="text-block mechanic-copy"><h2>Как раскрываем</h2><div class="text-flow"><p>Ищем фотографии, чертежи и документы первых вычислительных лабораторий Горьковского университета. По архивам выясняем, кто работал на ЭВМ и какие задачи на них решали.</p><p>Просим бывшего сотрудника института вспомнить коллег и рассказать, как проходил обычный рабочий день в лаборатории.</p></div></div><figure class="main-photo math-hero family-computing" style="--focal:50% 50%;--mode:contain"><img alt="Ролан Морено с дочерьми Марианной и Жюлией у раннего Mac, 1980-е. Семейный архив, Центр Помпиду." src="../shared-assets/cf5a2d226b049152c7b910de2eb65599a5d7725798119702672ff0b5bf4c0d88.jpg"><figcaption><a href="https://www.centrepompidou.fr/en/pompidou-plus/magazine/article/le-fabuleux-destin-de-roland-moreno-linventeur-de-la-carte-a-puce" rel="noopener" target="_blank">Визуальный референс: Ролан Морено с дочерьми · Центр Помпиду</a></figcaption></figure><figure class="detail math-neimark" style="--focal:50% 50%;--mode:contain"><img alt="Юрий Неймарк. Фото: музей Университета Лобачевского." src="../shared-assets/b6ce37172bbe12741acb1c9d738ca1aad0a0dd3d224d245f721d8f84ab753b97.jpg"></figure><aside class="hero-panel"><h2>Возможные герои</h2><aside class="hero-row"><h3>Юрий Неймарк</h3><p>Нижегородский математик. В 1963 году по его инициативе в университете создали факультет вычислительной математики и кибернетики.</p></aside><aside class="hero-row"><h3>Возможный собеседник</h3><p>Наталья Панкрашкина, хранитель архива Неймарка в ННГУ. Участие не подтверждено.</p></aside></aside><div class="page-mark"><span>10 / 22</span></div></section><section class="slide matter v4 mechanic piece-3" id="s11" aria-label="Слайд 11" data-title="Места, где создавали будущее"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №119 · 14 июня 2027</p><h1>Идея 3. Места, где создавали будущее</h1></header><aside class="format-col"><div class="text-block format-copy"><h2>Формат и распространение</h2><p><strong>Журнал «Сноб».</strong> 2 разворота (4 полосы) в №119 «Послезавтра». Публикуем историю первых ЭВМ и команды Неймарка.</p><p><strong>Сайт snob.ru.</strong> Публикуем полную историю, интервью и архивные документы.</p><p><strong>Соцсети «Сноба».</strong> Публикуем архивные снимки, фрагменты документов и анонсы.</p></div><div class="published"><h2>Референсы</h2><p><a href="https://snob.ru/science/operezhaia-vremia-kak-sovetskie-matematiki-rabotali-nad-fundamentom-dlia-ii-2/" target="_blank" rel="noopener">Опережая время: как советские математики работали над фундаментом для ИИ</a></p></div></aside><figure class="main-photo computer-family" style="--focal:50% 50%;--mode:contain"><a class="figure-destination" href="https://snob.ru/science/operezhaia-vremia-kak-sovetskie-matematiki-rabotali-nad-fundamentom-dlia-ii-2/" target="_blank" rel="noopener" aria-label="Герои статьи «Сноба» об Иване Оселедце и советских математиках."><img alt="Герои статьи «Сноба» об Иване Оселедце и советских математиках." src="../shared-assets/96652399ffb99c17fac40836e57ad4c10905dadbfb0c40674b2beb8cb2e9c2c2.jpg"></a></figure><figure class="detail archive-evm"><a class="figure-destination" href="https://www.computer-museum.ru/histussr/first.htm" target="_blank" rel="noopener"><img alt="Марк Брейдо и Геннадий Зарницын отлаживают арифметическое устройство машины ГИФТИ." src="../shared-assets/b0bdcfc5782fe0eab1cee8af283d950cc353d73b922f34e54b82881e5a69082d.jpg"></a><figcaption><a href="https://www.computer-museum.ru/histussr/first.htm" target="_blank" rel="noopener">М. Брейдо и Г. Зарницын за отладкой машины ГИФТИ · архивный кадр</a></figcaption></figure><figure class="detail evm-group"><a class="figure-destination" href="https://www.computer-museum.ru/histussr/first.htm" target="_blank" rel="noopener"><img src="../shared-assets/e4a2cd2520dacbb83e615530ae41f97bdafe703944b7bc4f09ecbb4d6987aed1.jpg" alt="Группа создателей машины ГИФТИ, фотография в воспоминаниях Юлия Кеткова"></a><figcaption>Команда ГИФТИ · из воспоминаний Ю. Кеткова</figcaption></figure><div class="page-mark"><span>11 / 22</span></div></section><section class="slide magazine v4" id="s12" aria-label="Слайд 12" data-title="Знание"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №120 · 30 августа 2027</p><h1>Знание</h1></header><h2 class="example-label">Пример реализованного проекта</h2><div class="mag-copy"><h2>Описание выпуска</h2><p>Сегодня концепция «lifelong learning» (непрерывного образования) не столько про обучение, сколько про образ жизни. Покинув школьную и даже студенческую скамью, люди продолжают учиться, повышать квалификацию, осваивать новые хобби или просто узнавать что-то новое. Они делают это осознанно, причем далеко не всегда ради карьерного роста.</p><p>Новые навыки и знания поддерживают ясность ума, расширяют круг общения и, возможно, продлевают молодость — ведь пока я учусь, я студент.</p><p>Говорим с теми, кто передает и получает знания, меняет сферу деятельности или превращает хобби в профессию. А также с социологами, нейрофизиологами и футурологами о феномене вечного ученика и том, как будет развиваться индустрия образования.</p></div><aside class="integration"><h2>Идеи на выбор</h2><p><a href="#s13"><strong>Первая экскурсия</strong></a><span>Путевой блокнот ребёнка</span></p></aside><figure class="detail print-cover" style="--focal:50% 50%;--mode:contain"><a class="figure-destination" href="https://snob.ru/magazine/113/" target="_blank" rel="noopener" aria-label="«Сноб» №113. «Юность». Обложка."><img alt="«Сноб» №113. «Юность». Обложка." src="../shared-assets/21fd618b923e5641d4bb6f2fd33b9a585e492852b24f0e65971c3c3ed68ac2f2.jpg"></a><figcaption class="visible-caption"><a href="https://snob.ru/magazine/113/" target="_blank" rel="noopener">Журнал «Сноб», выпуск «Юность»</a>, посвященный времени предельной концентрации, энергии и любопытства.</figcaption></figure><figure class="detail print-spread" style="--focal:50% 50%;--mode:contain"><a class="figure-destination" href="https://snob.ru/magazine/113/" target="_blank" rel="noopener" aria-label="«Сноб» №113. «Юность». Разворот печатного номера."><img alt="«Сноб» №113. «Юность». Разворот печатного номера." src="../shared-assets/d604f0f5a33e627f389474cc57cec674a151ba9013fbfaf540ad714d5b38264b.jpg"></a><figcaption class="visible-caption"><a href="https://snob.ru/sport/figuralno-vyrazhaias-interviu-s-petrom-gumennikom/" target="_blank" rel="noopener">Фигурально выражаясь. Интервью с Петром Гуменником</a></figcaption></figure><div class="page-mark"><span>12 / 22</span></div></section><section class="slide matter v4 concept piece-4" id="s13" aria-label="Слайд 13" data-title="Первая экскурсия"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №120 · 30 августа 2027</p><h1>Идея 4. Первая экскурсия</h1></header><div class="text-block idea-copy"><h2>Идея</h2><p>В детстве многие из нас впервые знакомились с историей и культурой страны во время школьных экскурсий. Мы запоминали необычные экспонаты, задавали неожиданные вопросы и рисовали увиденное в путевых блокнотах. Спустя годы предлагаем повторить такой опыт уже со своими детьми — но на этот раз доверить им выбор маршрута и роль главных исследователей.</p><p>Отправимся в путешествие по Нижегородской области, в котором ребёнок сам выбирает, что ему интересно увидеть, какие вопросы задать и какие открытия сохранить на собственной карте. Через детские впечатления покажем, что знакомые взрослым места способны удивить заново.</p></div><div class="text-block mechanic-copy"><h2>Как раскрываем</h2><div class="text-flow"><p>Ребёнок выбирает маршрут вместе с родителями. В дороге он рисует карту и ведёт дневник.</p><p>В Болдине рисует героя сказки Пушкина. В Городце срисовывает узор на доме или в мастерской. В Чкаловске выбирает экспонат и спрашивает, как он устроен.</p></div></div><figure class="main-photo" style="--focal:50% 50%;--mode:contain"><img alt="Карандашная карта: дома, дорога и лодка." src="../shared-assets/218b8a60fec32a3cf749735bc0ec0c8aa6c16d79d9e6f76467db0fe03d2a1197.jpg"></figure><figure class="wide-detail map-stop" style="--focal:50% 50%;--mode:contain"><img alt="Цветные заметки на полях." src="../shared-assets/14f96e93ff11b0dff79dfd99b4f4ce63d2b94b444af70717db2a72523c7dcd62.jpg"></figure><aside class="hero-panel"><h2>Возможные герои</h2><p>Ребёнок и его родители. Татьяна Зуйкова, искусствовед и создательница дома-музея в Хахалах.</p></aside><div class="page-mark"><span>13 / 22</span></div></section><section class="slide matter v4 mechanic piece-4" id="s14" aria-label="Слайд 14" data-title="Первая экскурсия"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №120 · 30 августа 2027</p><h1>Идея 4. Первая экскурсия</h1></header><aside class="format-col"><div class="text-block format-copy"><h2>Формат и распространение</h2><p><strong>Журнал «Сноб».</strong> 2 разворота (4 полосы) в №120 «Знание». В семейном путеводителе соединяем фотографии с рисунками и заметками ребёнка. Ребёнок рисует карту маршрута.</p><p><strong>Сайт snob.ru.</strong> Публикуем полный маршрут, советы для поездки и впечатления ребёнка.</p><p><strong>Соцсети «Сноба».</strong> Публикуем фотографии, фрагменты карты и анонсы.</p></div><div class="published"><h2>Референсы</h2><p><a href="https://snob.ru/travel/vykhodia-za-predely/" target="_blank" rel="noopener">«Выходя за пределы»</a></p></div></aside><article class="route-sample"><p class="nn-label">Пример страницы путеводителя</p><h2>Чкаловск</h2><p class="route-location">Остановка 3 · Ангар музея Чкалова</p><svg viewBox="0 0 420 185" role="img" aria-label="Условный рисунок самолёта АНТ-25 с длинным крылом" xmlns="http://www.w3.org/2000/svg"><path d="M69 153 Q151 158 255 153 M57 163 L366 161" fill="none" stroke="#bcbcbc" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="#242424" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M36 114 Q74 104 126 99 L331 84 Q356 83 360 93 Q360 103 338 108 L158 120 Q83 127 36 114Z M175 102 L292 43 L315 40 L244 103 M216 103 L177 148 L143 151 L162 123 M90 108 L63 81 L49 83 L56 111 M274 89 L285 77 L309 75 L321 87 M358 82 L365 108 M363 94 L376 95 M270 110 L273 128 M281 137 A10 10 0 1 1 261 137 A10 10 0 1 1 281 137 M103 121 L101 130"/><path d="M199 96 L266 62 M156 125 L145 134" stroke="#5a5a5a" stroke-width="1.5" opacity=".7"/></g></svg><p class="route-question">«Зачем этому самолёту такие длинные крылья?»</p><p class="route-source">Пример вопроса и зарисовки · <a href="https://www.vchkalov.ru/" target="_blank" rel="noopener">АНТ-25 в музее</a></p><div class="route-track"><span>Большое Болдино</span><span>Городец</span><strong>Чкаловск</strong></div></article><div class="page-mark"><span>14 / 22</span></div></section><section class="slide magazine v4" id="s15" aria-label="Слайд 15" data-title="Города и веси"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №121 · 29 октября 2027</p><h1>Города и веси</h1></header><h2 class="example-label">Пример реализованного проекта</h2><div class="mag-copy"><h2>Описание выпуска</h2><p>В «Городах и весях» продолжаем Атлас «Сноба». Рассказываем о небольших городах и сёлах через истории, по которым их можно узнать.</p><p>Нижегородскую область представит Светлояр: реальное озеро, возле которого живёт предание о граде Китеже.</p></div><aside class="integration"><h2>Идеи на выбор</h2><p><a href="#s16"><strong>В детстве до сказки рукой подать</strong></a><span>Графическая новелла</span></p></aside><figure class="detail print-cover" style="--focal:50% 50%;--mode:contain"><a class="figure-destination" href="https://snob.ru/magazine/115/" target="_blank" rel="noopener" aria-label="«Сноб» №115. «Города». Обложка."><img alt="«Сноб» №115. «Города». Обложка." src="../shared-assets/1b79aa38c0dcbf4d29121cd23c951b4651f691b83a5c65653322a6cc6f7711c4.jpg"></a><figcaption class="visible-caption"><a href="https://snob.ru/magazine/115/" target="_blank" rel="noopener">Журнал «Сноб», выпуск «Города»</a>, посвященный современной городской жизни и новым точкам притяжения — от культуры и гастрономии до архитектуры.</figcaption></figure><figure class="detail print-spread" style="--focal:50% 50%;--mode:contain"><a class="figure-destination" href="https://snob.ru/magazine/115/" target="_blank" rel="noopener" aria-label="«Сноб» №115. «Города». Разворот печатного номера."><img alt="«Сноб» №115. «Города». Разворот печатного номера." src="../shared-assets/60096532595177ddadb4d7a1f4ef0caca733f2d6d2864cb3940b9318364c57b5.jpg"></a><figcaption class="visible-caption"><a href="https://snob.ru/115/zdes-byl-iura-interviu-s-akterom-i-geroem-oblozhki-borisovym/" target="_blank" rel="noopener">Здесь был Юра. Интервью с актером и героем обложки Борисовым</a></figcaption></figure><div class="page-mark"><span>15 / 22</span></div></section><section class="slide matter v4 concept piece-5" id="s16" aria-label="Слайд 16" data-title="В детстве до сказки рукой подать"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №121 · 29 октября 2027</p><h1>Идея 5. В детстве до сказки рукой подать</h1></header><div class="text-block idea-copy"><h2>Идея</h2><p>В детстве мы верили, что сказочные города существуют на самом деле, а за привычными пейзажами скрывается что-то волшебное. Озеро Светлояр в Нижегородской области — место, где это ощущение можно испытать снова. Согласно преданию, в его водах скрылся невидимый град Китеж, а тем, кто приходит к озеру, иногда будто бы слышится звон его колоколов.</p><p>Предлагаем создать авторскую графическую новеллу о ребёнке, который впервые приезжает к Светлояру и через легенду открывает для себя историю загадочного города. Соединим реальные пейзажи озера с художественными образами Китежа, чтобы показать, как знакомое с детства предание оживает во время путешествия, а воображаемый мир становится частью настоящего.</p></div><div class="text-block mechanic-copy"><h2>Как раскрываем</h2><div class="text-flow"><p>Ребёнок впервые приезжает на Светлояр и узнаёт легенду о Китеже. Он смотрит на озеро, и в отражении проступают очертания города.</p><p>Показываем озеро таким, каким его видит ребёнок. В рисунке сохраняем узнаваемый пейзаж Светлояра, чтобы легенда оставалась связанной с местом.</p><p>Аудиоспектакль по новелле предлагаем как отдельную опцию. Его стоимость рассчитывается отдельно.</p></div></div><h2 class="visual-example-label">Пример визуализации</h2><figure class="main-photo" style="--focal:50% 50%;--mode:contain"><img alt="«Сёстры Иса». Страница графического романа. Рисунок Джо Риу, сценарий М. Т. Андерсона." src="../shared-assets/cdbc6fee55bbf57aed5fa810e56aaf62f7966b93b82a42edd4f754cb339043a5.jpg"></figure><figure class="detail underwater" style="--focal:50% 50%;--mode:contain"><img alt="«Сёстры Иса». Следующая страница. Рисунок Джо Риу, сценарий М. Т. Андерсона." src="../shared-assets/127d20b33723d67e51459d59928437b22df982db3efa67ac657dac76d00ec535.jpg"></figure><figure class="detail lake-context" style="--focal:50% 50%;--mode:contain"><img alt="Озеро Светлояр перед рассветом. Фото: Dmfff / Wikimedia Commons, CC BY-SA 4.0." src="../shared-assets/20bb637990a2b14ea46664f31f5d08f03bf5bf43f70a5070f8650101804816e7.jpg"></figure><aside class="hero-panel"><h2>Герой новеллы</h2><p>Ребёнок, который впервые приезжает на Светлояр.</p></aside><div class="page-mark"><span>16 / 22</span></div></section><section class="slide matter v4 mechanic piece-5" id="s17" aria-label="Слайд 17" data-title="В детстве до сказки рукой подать"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №121 · 29 октября 2027</p><h1>Идея 5. В детстве до сказки рукой подать</h1></header><aside class="format-col"><div class="text-block format-copy"><h2>Формат и распространение</h2><p><strong>Журнал «Сноб».</strong> 2 разворота (4 полосы) в №121 «Города и веси». Публикуем графическую новеллу о Китеже.</p><p><strong>Сайт snob.ru.</strong> Публикуем полную версию новеллы в вертикальном формате.</p><p><strong>Соцсети «Сноба».</strong> Публикуем иллюстрации, фрагменты новеллы и короткие анимации.</p><p><strong>Отдельная опция.</strong> Аудиоспектакль не входит в смету. Если его согласуют, добавим QR-код в журнал.</p></div><div class="published"><h2>Референсы</h2><p><a href="https://snob.ru/literature/chelovecheskaia-mnogonozhka-serebrianogo-veka-kak-russkie-pisateli-iskali-grad-kitezh-i-gadali-na-kartakh/" target="_blank" rel="noopener">Как русские писатели искали град Китеж</a></p></div></aside><h2 class="visual-example-label">Пример визуализации</h2><figure class="main-photo" style="--focal:50% 50%;--mode:contain"><img alt="«Расковник». Разворот рисованного комикса. Катя Сенникова / Behance." src="../shared-assets/e98d0e9734671dcd72e026af68694fbd99e3ff0e6b6ef26c702db8bcb47b4f5b.jpg"></figure><div class="page-mark"><span>17 / 22</span></div></section><section class="slide magazine v4" id="s18" aria-label="Слайд 18" data-title="Династии"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №122 · 20 декабря 2027</p><h1>Династии</h1></header><h2 class="example-label">Пример реализованного проекта</h2><div class="mag-copy"><h2>Описание выпуска</h2><p>Передача знаний и ценностей — основа любого созидательного процесса.</p><p>Мы поговорим с бизнесменами, врачами, коллекционерами, спортсменами, актерами и музыкантами о семейном деле, генах, наставничестве, материальных и нематериальных ценностях, а также об обратной стороне «жизни по наследству».</p><p>Рассмотрим любимые семейные игрушки, домашние книжные полки и узнаем внутренние традиции.</p><p>Всем основателям и преемникам посвящается.</p></div><aside class="integration"><h2>Идеи на выбор</h2><p><a href="#s19"><strong>Отцы и дети</strong></a><span>Архивная фотоистория с комментарием музея</span></p></aside><figure class="detail print-cover" style="--focal:50% 50%;--mode:contain"><a class="figure-destination" href="https://snob.ru/magazine/112/" target="_blank" rel="noopener" aria-label="«Сноб» №112. «Поколения». Обложка."><img alt="«Сноб» №112. «Поколения». Обложка." src="../shared-assets/e7050063d5cb38ddbfc0385f80cf05faa9f7787d56693143b534a20315393bf5.jpg"></a><figcaption class="visible-caption"><a href="https://snob.ru/magazine/112/" target="_blank" rel="noopener">Журнал «Сноб», выпуск «Поколения»</a>, посвященный культуре и её преемственности — от музыки и моды до гастрономии и юмора разных поколений.</figcaption></figure><figure class="detail print-spread" style="--focal:50% 50%;--mode:contain"><a class="figure-destination" href="https://snob.ru/112/konstantin-raikin-ia-do-sikh-por-uznaiu-v-sebe-papino-i-mamino/" target="_blank" rel="noopener" aria-label="«Сноб» №112. «Поколения». Разворот с Константином Райкиным."><img alt="«Сноб» №112. «Поколения». Разворот с Константином Райкиным." src="../shared-assets/ed6a69789d247565e13fc6df9c12dfcf0c7a46c4769c20361c0f73e12dd2d75b.jpg"></a><figcaption class="visible-caption"><a href="https://snob.ru/112/konstantin-raikin-ia-do-sikh-por-uznaiu-v-sebe-papino-i-mamino/" target="_blank" rel="noopener">Константин Райкин: «Я до сих пор узнаю в себе папино и мамино»</a></figcaption></figure><div class="page-mark"><span>18 / 22</span></div></section><section class="slide matter v4 concept piece-6" id="s19" aria-label="Слайд 19" data-title="Отцы и дети"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №122 · 20 декабря 2027</p><h1>Идея 6. Отцы и дети</h1></header><div class="text-block idea-copy"><h2>Идея</h2><p>Обращаемся к фотоархивам Русского музея фотографии в Нижнем Новгороде, в том числе к снимкам объединения «Волга». Вместе со специалистом музея смотрим, как фотографы 1970–1980-х снимали отцов и детей.</p></div><div class="text-block mechanic-copy"><h2>Как раскрываем</h2><div class="text-flow"><p>Выбираем архивные фотографии отцов и детей. Просим специалиста музея рассказать, когда и где снят каждый кадр, кто на нём и что известно об авторе.</p><p>Смотрим на детали: позы, жесты и выражения лиц. По ним вспоминаем, как отцы и дети проводили время вместе.</p></div></div><figure class="main-photo volga-family" style="--focal:50% 50%;--mode:contain"><img alt="Юрий Шалабаев в детстве с отцом. Семейная фотография." src="../shared-assets/11162c5d3088f710e989a046086e9d539de1883e98e3858aeea9320aee8c1309.jpg"></figure><aside class="hero-panel"><h2>Возможные герои</h2><p>Специалист Русского музея фотографии и семьи, сохранившие снимки из своих альбомов.</p></aside><div class="page-mark"><span>19 / 22</span></div></section><section class="slide matter v4 mechanic piece-6" id="s20" aria-label="Слайд 20" data-title="Отцы и дети"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Журнал «Сноб» · №122 · 20 декабря 2027</p><h1>Идея 6. Отцы и дети</h1></header><aside class="format-col"><div class="text-block format-copy"><h2>Формат и распространение</h2><p><strong>Журнал «Сноб».</strong> 4 разворота (8 полос) в №122 «Династии». Публикуем архивные фотографии и комментарии специалиста музея.</p><p><strong>Сайт snob.ru.</strong> Публикуем «Сбойку мнений» с архивной фотогалереей и историями снимков.</p><p><strong>Соцсети «Сноба».</strong> Публикуем архивные кадры, цитаты и анонсы.</p></div><div class="published"><h2>Референсы</h2><p><a href="https://snob.ru/society/glavnoe-o-nizhnem-kak-razvivalsia-gorod-i-chem-on-zhivet-seichas/" target="_blank" rel="noopener">«Главное о Нижнем»</a></p><p><a href="https://fotomuseum.nnov.ru/exib/1560-vystavka-fotoiskusstvo-v-serebre.html" target="_blank" rel="noopener">Фотоклуб «Волга»: выставка Русского музея фотографии</a></p></div></aside><div class="photoessay family-scenes"><div class="archive-kicker">Визуальные референсы · 1970–1980-е</div><figure class="essay-wide" style="--focal:50% 50%;--mode:contain"><img alt="Отец кормит малыша. Всеволод Тарасевич, 1973, МАММ / МДФ, CC BY 4.0." src="../shared-assets/216323ca6c345706acd2840a1d2625628f8a97f1a01fdb57a52985b343f874ed.jpg"></figure><figure class="essay-detail" style="--focal:50% 50%;--mode:contain"><img alt="Юрий Гаврилов играет в шахматы с дочерью. 1981, семейный архив. Автор неизвестен." src="../shared-assets/50d772084367dc3d12923a22f6b26fa835390a9755ccf1aa3ddc720f53cbaa9f.jpg"></figure><figure class="essay-end" style="--focal:50% 50%;--mode:contain"><img alt="Отец поддерживает малыша на прогулке. Владимир Богданов, «Первые шаги», 1981, МАММ / МДФ." src="../shared-assets/87ff02f3fd1f2c8127c4c95d32f2704d444a7dab7690617b3f9709286c740908.jpg"></figure></div><div class="page-mark"><span>20 / 22</span></div></section><section class="slide v4 nn-mediaplan" id="s22" aria-label="Слайд 21" data-title="Медиаплан в цифрах">
+<header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Годовая программа · 2027</p><h1>Медиаплан в цифрах</h1></header>
+<div class="nn-numbers">
+<p class="nn-lead"><strong>5 выпусков</strong> · <strong>6 материалов</strong> · <strong>28 полос</strong> · <strong>35 000 экз.</strong> тираж каждого выпуска</p>
+<div class="nn-table-wrap"><table aria-label="Плановые показатели и стоимость по выпускам"><thead><tr><th scope="col">Выпуск</th><th scope="col">Материалы</th><th scope="col">Охват анонсов<br>на сайте*</th><th scope="col">Уникальные<br>прочтения*</th><th scope="col">Охват<br>соцсетей*</th><th scope="col">Цена без НДС, руб.</th></tr></thead><tbody><tr><th scope="row">Март · №118</th><td>2</td><td>2 180 000</td><td>68 139</td><td>48 500</td><td>5 432 000</td></tr><tr><th scope="row">Июнь · №119</th><td>1</td><td>920 000</td><td>28 215</td><td>15 000</td><td>2 116 000</td></tr><tr><th scope="row">Август · №120</th><td>1</td><td>1 800 000</td><td>55 076</td><td>60 000</td><td>2 906 000</td></tr><tr><th scope="row">Октябрь · №121</th><td>1</td><td>1 800 000</td><td>55 076</td><td>60 000</td><td>2 906 000</td></tr><tr><th scope="row">Декабрь · №122</th><td>1</td><td>920 000</td><td>28 215</td><td>15 000</td><td>3 240 000</td></tr><tr><th scope="row">Весь год</th><td>6</td><td>7 620 000</td><td>234 721</td><td>198 500</td><td>16 600 000</td></tr></tbody></table></div>
+<p class="nn-foot">* Прогноз по медиаплану от 25 ноября. Годовая строка суммирует показатели выпусков без учёта пересечений аудиторий.</p>
+<div class="nn-choice"><h2>Шесть идей на выбор</h2><ol><li><a href="#s05">Дорога в детство</a></li><li><a href="#s07">Старые сказки по-новому</a></li><li><a href="#s10">Места, где создавали будущее</a></li><li><a href="#s13">Первая экскурсия</a></li><li><a href="#s16">В детстве до сказки рукой подать</a></li><li><a href="#s19">Отцы и дети</a></li></ol><p>Сборка и запуск Атласа включены в стоимость. Смета рассчитана на все шесть идей. После выбора пересчитаем объём и стоимость. Аудиоспектакль и передача прав не входят в смету.</p></div></div>
+<div class="page-mark"><span>21 / 22</span></div></section>
+<section class="slide v4 atlas-final" id="s21" aria-label="Слайд 22" data-title="Атлас Нижегородской области"><header class="mast"><img class="snob-wordmark" src="../shared-assets/15ec022551d8d929da6a029829d9dca551aef6829c1b1f0c794050bb3e3f7afc.svg" alt="Сноб" width="86" height="26"><p>Годовая программа · 2027</p><h1>Атлас Нижегородской области</h1></header><div class="nn-map"><p class="nn-label">Превью Атласа</p><div class="atlas-visuals"><figure class="atlas-preview-visible" style="--focal:50% 50%;--mode:contain"><img class="print-atlas" alt="Атлас Нижегородской области." src="../shared-assets/c5d5019c8ddd0fde3ee521a5582f93322426d1c2ffd2e279279b220f7b3533d4.jpg"><img class="screen-atlas" alt="Анимация исходного Атласа Нижегородской области" src="../shared-assets/00a852c98f740bc02262014e75d90533408fd579fc9b8c3798237a8a3193de25.gif"></figure><div class="atlas-mini"><p>Карта точек</p><svg viewBox="0 0 820 365" role="img" aria-label="Условная карта Нижегородской области, без масштаба. Отмечены Нижний Новгород, Чкаловск и Светлояр." xmlns="http://www.w3.org/2000/svg"><rect width="820" height="365" rx="4" fill="#f1f1f1"/><path d="M20 69 Q214 31 285 46 T476 45 T749 45 M14 297 Q185 276 229 329 T433 309 T772 292 M40 325 Q230 300 280 347 M520 61 Q652 32 791 78 M493 94 Q640 67 789 119 M471 130 Q621 103 801 153 M541 267 Q655 228 779 267" stroke="#d8d8d8" stroke-width="1.5" fill="none"/><path d="M81 -15 C113 32 162 99 213 133 S279 180 304 216 S334 249 382 256 S532 270 580 309 S752 337 841 346 M379 256 Q277 284 281 379" fill="none" stroke="#9c9c9c" stroke-width="12" stroke-linecap="round"/><path d="M390 249 Q432 204 528 180 Q600 160 634 104" fill="none" stroke="#424242" stroke-width="2" stroke-dasharray="6 7"/><circle cx="210" cy="131" r="5" fill="#414141"/><circle cx="390" cy="249" r="6" fill="#414141"/><circle cx="634" cy="104" r="20" fill="#202020" fill-opacity=".12"/><circle cx="634" cy="104" r="10" fill="#222222" stroke="white" stroke-width="3"/><g fill="#222222" font-size="22" font-family="Arial,sans-serif" font-weight="700"><text x="99" y="119">Чкаловск</text><text x="366" y="231">Нижний Новгород</text><text x="652" y="111">Светлояр</text></g><text x="20" y="344" fill="#555555" font-size="14" font-family="Arial,sans-serif">Схема, без масштаба</text></svg></div></div><p class="map-summary"><strong>6 материалов из журнала</strong><br>У каждой истории есть своё место на карте.</p></div><div class="nn-point"><p class="nn-label">Пример открытой точки</p><h2>Озеро Светлояр</h2><p class="point-loc">Село Владимирское · Воскресенский округ</p><div class="point-row"><strong>Читать</strong><a href="#s16">Графическая новелла о Китеже</a></div><div class="point-row"><strong>Слушать</strong><span>Аудиоспектакль по новелле (отдельная опция)</span></div><div class="point-row"><strong>Поехать</strong><a href="https://kitezh.info/roadmap-info/" target="_blank" rel="noopener">Как добраться до Светлояра</a></div><p class="point-note">Карточка показывает, как новелла появится в Атласе. Аудио добавим, если согласуют отдельную опцию.</p></div><div class="nn-options"><div><h2>При выборе всех шести идей</h2><p>Сборка и запуск Атласа, 28 полос в пяти выпусках, шесть онлайн-версий, анонсы и 12 выпусков афиши «Неделя со „Снобом“».</p></div><div><h2>Согласуем отдельно</h2><p>Размещение у партнёра, семейные экскурсии, выставку «В детстве это было дальше» и показ Атласа на премии «<a href="https://snob.ru/made-in-russia/2026/" target="_blank" rel="noopener">Сделано в России</a>».</p></div></div><div class="page-mark"><span>22 / 22</span></div></section></div></div></main><nav id="controls" aria-label="Управление презентацией">
+<button id="prev" type="button" aria-label="Предыдущий слайд">←</button><output id="count" aria-live="polite"></output><button id="next" type="button" aria-label="Следующий слайд">→</button>
+<label class="sr" for="picker">Перейти к слайду</label><select id="picker" title="Перейти к слайду"></select>
+<button type="button" id="reader" aria-pressed="false">Читать крупнее</button><button type="button" id="full" aria-label="Полный экран" title="Полный экран">⛶</button>
+<a id="separate" href="./" target="_blank" rel="noopener" title="Открыть слайдер в отдельном окне">В отдельном окне</a></nav>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), slides=[...document.querySelectorAll('.slide')],frame=$('frame'),mount=$('mount'),stage=$('stage'),picker=$('picker');
+let index=0;const firstHash=location.hash;
+function target(){return Math.max(0,slides.findIndex(slide=>'#'+slide.id===location.hash))}
+function set(indexWanted,write=true){index=Math.max(0,Math.min(slides.length-1,indexWanted));
+ slides.forEach((s,i)=>{const show=i===index;s.classList.toggle('shown',show);s.inert=!show;s.setAttribute('aria-hidden',String(!show))});
+ $('count').textContent=String(index+1).padStart(2,'0')+' / '+slides.length;
+ $('prev').disabled=index===0;$('next').disabled=index===slides.length-1;picker.value=String(index);
+ if(write&&location.hash!=='#'+slides[index].id)location.hash=slides[index].id;frame.scrollTop=0}
+function fitText(){if(document.body.classList.contains('reading'))return;
+ for(const b of stage.querySelectorAll('.box')){let n=Number(b.dataset.base);const flow=b.firstElementChild;const min=Number(b.dataset.floor);
+ b.style.fontSize=n+'px';while(n>min && (flow.offsetHeight>b.clientHeight+1||flow.scrollWidth>b.clientWidth+1)){n=Math.max(min,n-.5);b.style.fontSize=n+'px'}}}
+function size(){const z=Math.min(frame.clientWidth/1600,frame.clientHeight/900);mount.style.width=(1600*z)+'px';mount.style.height=(900*z)+'px';stage.style.transform='scale('+z+')'}
+for(const [i,s] of slides.entries()){const o=document.createElement('option');o.value=String(i);o.textContent=String(i+1).padStart(2,'0')+' · '+s.dataset.title;picker.append(o)}
+$('prev').onclick=()=>set(index-1);$('next').onclick=()=>set(index+1);picker.onchange=()=>set(Number(picker.value));
+$('reader').onclick=()=>{const r=document.body.classList.toggle('reading');$('reader').setAttribute('aria-pressed',r);$('reader').textContent=r?'К слайдам':'Читать крупнее';frame.scrollTop=0;if(!r){size();fitText()}};
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('keydown',e=>{if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();set(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();set(index-1)}
+ else if(e.key==='Home'){e.preventDefault();set(0)}else if(e.key==='End'){e.preventDefault();set(slides.length-1)}});
+for(const link of document.querySelectorAll('.cal[href]'))link.addEventListener('click',e=>{e.preventDefault();set(Math.max(0,slides.findIndex(slide=>'#'+slide.id===link.hash)))});
+let touch;frame.addEventListener('touchstart',e=>{touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY]},{passive:true});
+frame.addEventListener('touchend',e=>{if(!touch||e.changedTouches.length!==1)return;let t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))set(index+(dx<0?1:-1));touch=null},{passive:true});
+addEventListener('hashchange',()=>set(target(),false));new ResizeObserver(size).observe(frame);
+let wasReading=false;addEventListener('beforeprint',()=>{wasReading=document.body.classList.contains('reading');document.body.classList.remove('reading');fitText()});
+addEventListener('afterprint',()=>{document.body.classList.toggle('reading',wasReading);size()});
+size();fitText();set(target(),false);document.fonts.ready.then(fitText);
+})();
+const separate=document.getElementById('separate');
+const syncSeparate=()=>{separate.href=location.href};
+window.addEventListener('hashchange',syncSeparate);
+syncSeparate();
+separate.addEventListener('click', e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+ e.preventDefault();
+ window.open(separate.href,'_blank','popup,width=1480,height=900,noopener');
+});
+</script></body></html>

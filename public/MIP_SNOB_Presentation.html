@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="review-status" content="LOCAL FINAL CANDIDATE / REVIEW PENDING">
+<title>Михайлов и Партнёры × Сноб — полная презентация</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#ececec;font-family:Arial,Helvetica,sans-serif}
+#canvas{position:fixed;width:1600px;height:900px;transform-origin:top left;background:#fff}
+iframe{display:block;border:0;width:1600px;height:900px;background:#fff}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:white;font-size:18px}
+noscript{display:block;padding:40px;background:white}
+</style>
+</head>
+<body><a href="Snob_2027_Clients.html#cases" style="position:fixed;top:8px;right:12px;z-index:10000;background:#fff;color:#333;padding:6px 10px;font:12px Arial;text-decoration:none;border:1px solid #ddd">← К карте · Кейсы</a>
+<div id="canvas"><iframe title="Презентация «Сноб»: 13 слайдов"></iframe></div>
+<div id="loading" role="status">Открываем презентацию…</div>
+<noscript>Для HTML-презентации включите JavaScript в браузере. PDF открывается без него.</noscript>
+
+
+<script>
+const frame=document.querySelector('iframe'),canvas=document.querySelector('#canvas');
+let activeSlide='ecosystem';
+function fit(){
+ if(innerWidth<=920&&['mip_reference_map','selection'].includes(activeSlide)){
+  canvas.style.width=frame.style.width=innerWidth+'px';
+  canvas.style.height=frame.style.height=innerHeight+'px';
+  canvas.style.transform='none';canvas.style.left='0';canvas.style.top='0';return;
+ }
+ canvas.style.width=frame.style.width='1600px';canvas.style.height=frame.style.height='900px';
+ const scale=Math.min(innerWidth/1600,innerHeight/900);
+ canvas.style.transform=`scale(${scale})`;
+ canvas.style.left=`${(innerWidth-1600*scale)/2}px`;
+ canvas.style.top=`${(innerHeight-900*scale)/2}px`;
+}
+addEventListener('resize',fit);fit();
+frame.src='mip-presentation/deck.html';
+function selectHash(){frame.contentWindow.postMessage({type:'snob-select',id:location.hash.slice(1)},'*')}
+addEventListener('message',event=>{
+ if(event.source!==frame.contentWindow)return;
+ if(event.data?.type==='snob-pdf'){
+  const link=document.createElement('a');
+  link.href='MIP_SNOB_Presentation.pdf';link.download='MIP_SNOB_Presentation.pdf';
+  document.body.append(link);link.click();link.remove();
+ }
+ if(event.data?.type==='snob-layout'){activeSlide=event.data.id;fit();}
+ if(event.data?.type==='snob-ready'){
+  document.querySelector('#loading').remove();selectHash();
+ }
+ if(event.data?.type==='snob-slide'){
+  try{history.replaceState(null,'','#'+event.data.id)}catch{}
+ }
+});
+addEventListener('hashchange',selectHash);
+addEventListener('keydown',event=>{
+ if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+ if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){
+  event.preventDefault();frame.contentWindow.postMessage({type:'snob-key',key:event.key},'*');
+ }
+});
+</script>
+</body></html>

@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>EXEED × «Сноб» 2027</title>
+<style>
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url(../shared-assets/975dcda37d80f038dcd143c22e33ca2d97a0cc5a929aace1c749153b0fe1afa5.ttf) format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url(../shared-assets/9e6c74a889a700d707613d24548fe4ffa6bc59559a0689d2cf9e133bdcdafb2f.ttf) format('truetype');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+:root {
+    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    color: #1c201d;
+    background: #dfdfd9;
+    font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-block-size: 100svh;
+    display: grid;
+    place-items: center;
+}
+.slide {
+    inline-size: min(calc(100% - 2rem), 1600px, calc((100svh - 2rem) * 1.777778));
+    container-type: inline-size;
+    background: #f9f8f4;
+    box-shadow: 0 .6rem 3rem #29292022;
+}
+.surface {
+    min-block-size: 56.25cqw;
+    display: flex;
+    flex-direction: column;
+    padding: 3cqw 4.4cqw 2.8cqw;
+}
+.masthead, .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.4cqw;
+}
+.masthead {
+    padding-bottom: 1.24cqw;
+    border-bottom: 1px solid #9e9f94;
+}
+.identity {
+    display: flex;
+    align-items: center;
+    gap: .85cqw;
+}
+.identity-text {
+    font: 700 clamp(.8rem, 1.33cqw, 1.4rem)/1 'IBM Plex Sans', Arial, sans-serif;
+    letter-spacing: .14em;
+}
+.logo {
+    display: block;
+    inline-size: 5.8cqw;
+    block-size: auto;
+}
+.cross { color: #6a6e64; font-size: clamp(.8rem, 1.21cqw, 1.3rem); }
+.label {
+    color: #444d40;
+    font-size: clamp(.67rem, .94cqw, 1rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+h1, h2, p { margin: 0; }
+.intro {
+    padding: 2.1cqw 0 2.72cqw;
+}
+h1 {
+    margin-bottom: .8cqw;
+    font-size: 6cqw;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -.055em;
+}
+.lead {
+    max-inline-size: 68cqw;
+    font-size: clamp(1rem, 1.92cqw, 2rem);
+    line-height: 1.27;
+}
+.proof {
+    display: grid;
+    grid-template-columns: 1.07fr 1fr 1fr;
+    gap: 2.8cqw;
+}
+.column {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.02cqw;
+    border-top: 2px solid #313c31;
+}
+.column h2 {
+    margin-bottom: .72cqw;
+    font-size: clamp(1rem, 2.03cqw, 2.2rem);
+    line-height: 1.12;
+    letter-spacing: -.034em;
+}
+.column p {
+    margin-bottom: 1.05cqw;
+    font-size: clamp(.82rem, 1.41cqw, 1.52rem);
+    line-height: 1.34;
+}
+.column a {
+    margin-top: auto;
+    font-size: clamp(.79rem, 1.23cqw, 1.32rem);
+    line-height: 1.23;
+    font-weight: 700;
+}
+a {
+    color: #394f3a;
+    text-decoration: underline;
+    text-decoration-color: #778470;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .19em;
+    overflow-wrap: anywhere;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid #526b4e; outline-offset: 4px; }
+.arrow { font-size: .88em; }
+.case {
+    display: grid;
+    grid-template-columns: 19cqw minmax(0,1fr);
+    gap: 1.5cqw;
+    align-items: center;
+    margin-top: 2.35cqw;
+    padding: 1.35cqw 1.6cqw;
+    border-left: 3px solid #5f735a;
+    background: #e8ece3;
+}
+.case p {
+    font-size: clamp(.83rem, 1.39cqw, 1.48rem);
+    line-height: 1.27;
+}
+.case a { font-weight: 700; }
+.footer {
+    margin-top: auto;
+    padding-top: 1.8cqw;
+}
+.formats {
+    font-size: clamp(.72rem, 1.09cqw, 1.2rem);
+    line-height: 1.3;
+    color: #41443d;
+}
+.folio {
+    font: 700 clamp(.72rem, 1.14cqw, 1.25rem)/1 'IBM Plex Sans', Arial, sans-serif;
+    color: #454d42;
+}
+
+
+@page { size: 16in 9in; margin: 0; }
+@media print {
+    :root { background: #f9f8f4; }
+    body { display: block; min-block-size: 0; }
+    .slide { inline-size: 100%; box-shadow: none; }
+    .surface { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+.deck { width: 100%; }
+.slide {
+    margin-inline: auto;
+    inline-size: min(calc(100% - 2rem), 1600px, calc((100svh - 5rem) * 1.777778));
+}
+.slide[hidden], .navigation[hidden] { display: none; }
+.deck-heading {
+    font-size: 4.45cqw;
+    margin: 0;
+    letter-spacing: -.052em;
+}
+.idea-slide .surface { padding-top: 1.6cqw; padding-bottom: 1.4cqw; }
+.idea-slide .masthead h1 { margin: 0; }
+.deck-intro { padding: 1.2cqw 0 1.3cqw; }
+.idea-grid, .case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5cqw;
+    align-items: stretch;
+}
+.idea-slide .idea-grid { margin-top: .9cqw; }
+.idea-grid.trio, .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.idea-card, .case-card {
+    min-width: 0;
+    border-top: 2px solid #313c31;
+    padding-top: 1.05cqw;
+    display: flex;
+    flex-direction: column;
+}
+.idea-card { padding-top: .7cqw; }
+.rubric-block .label { margin-bottom: .23cqw; }
+.rubric-name {
+    font-weight: 700;
+    font-size: 1.75cqw;
+    line-height: 1.13;
+}
+.rubric-description {
+    margin-top: .34cqw;
+    color: #434840;
+    font-size: 1.08cqw;
+    line-height: 1.3;
+}
+.idea-card .idea-label { margin-top: .64cqw; }
+.idea-title {
+    font-weight: 700;
+    font-size: 3cqw;
+    letter-spacing: -.035em;
+    line-height: 1.1;
+    margin: .5cqw 0 .85cqw;
+}
+.idea-card .idea-title { font-size: 2.7cqw; margin: .24cqw 0 .58cqw; }
+.trio .idea-card .idea-title { font-size: 2.23cqw; }
+.idea-text, .case-card > p:not(.label) {
+    font-size: 1.33cqw;
+    line-height: 1.32;
+}
+.trio .idea-text { font-size: 1.25cqw; line-height: 1.28; }
+.idea-text > p + p { margin-top: .47cqw; }
+.idea-summary {
+    margin-top: auto;
+    padding-top: .8cqw;
+}
+.product-box {
+    padding: .77cqw 1cqw;
+    border-left: 2px solid #5f735a;
+    background: #e8ece3;
+}
+.product-box p, .idea-meta p {
+    font-size: 1.18cqw;
+    line-height: 1.28;
+}
+.product-box p + p, .idea-meta p + p { margin-top: .34cqw; }
+.product-box .roadmap {
+    margin-top: .57cqw;
+    padding-top: .52cqw;
+    border-top: 1px solid #a2ad9b;
+    font-size: 1.09cqw;
+}
+.idea-meta { padding-top: .6cqw; }
+.idea-actions {
+    display: flex;
+    gap: .7cqw 1.2cqw;
+    flex-wrap: wrap;
+    align-items: baseline;
+    padding-top: .7cqw;
+}
+.idea-actions a, .text-button, .case-card a {
+    font: 700 1.08cqw/1.25 'IBM Plex Sans', Arial, sans-serif;
+}
+.text-button {
+    padding: 0;
+    text-decoration: underline;
+    text-decoration-color: #778470;
+    text-underline-offset: .19em;
+}
+button {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: #394f3a;
+    cursor: pointer;
+}
+button:focus-visible { outline: 2px solid #526b4e; outline-offset: 4px; }
+.idea-slide .footer, .cases-slide .footer {
+    padding-top: 1.16cqw;
+    gap: 2cqw;
+}
+.case-card .idea-title { font-size: 2.78cqw; }
+.case-card > p:not(.label) { margin-bottom: .8cqw; }
+.case-card a { margin-top: auto; }
+.cases-slide .deck-intro {
+    padding-top: 2.4cqw;
+    padding-bottom: 3.8cqw;
+}
+.case-grid { gap: 3cqw; }
+.case-card {
+    padding-top: 1.18cqw;
+    padding-bottom: 1.38cqw;
+}
+.cases-slide .lead { font-size: 1.69cqw; margin-top: .8cqw; }
+
+.navigation {
+    min-height: 3.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .46rem;
+    padding: .38rem .75rem;
+}
+.navigation button {
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: .25rem .55rem;
+    font: 700 .87rem/1.15 'IBM Plex Sans', Arial, sans-serif;
+    border: 1px solid transparent;
+    border-radius: .2rem;
+}
+.navigation button[aria-current="page"] {
+    color: #fff;
+    background-color: #394f3a;
+}
+.navigation button:disabled { opacity: .43; cursor: default; }
+.navigation button:not(:disabled):not([aria-current="page"]):hover { border-color: #6f806e; }
+.navigation .direction { font-size: 1.25rem; }
+
+.card-dialog {
+    width: min(calc(100% - 1.6rem), 51rem);
+    max-height: calc(100svh - 1.6rem);
+    padding: 0;
+    border: 1px solid #8e998b;
+    color: #1c201d;
+    background: #f9f8f4;
+    box-shadow: 0 1rem 4rem #171d2255;
+}
+.card-dialog::backdrop { background: #1b221cb3; }
+.dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #c1c7bc;
+    padding: 1rem 1.35rem;
+    background: #f9f8f4;
+}
+.dialog-header .label { font-size: .73rem; margin-bottom: .28rem; }
+.dialog-rubric { font-size: 1.19rem; font-weight: 700; line-height: 1.18; }
+.dialog-description { margin-top: .4rem; line-height: 1.4; }
+.dialog-header .dialog-idea-label { margin-top: .8rem; }
+.dialog-title { font-size: clamp(1.35rem, 4vw, 1.95rem); line-height: 1.12; }
+.dialog-idea-copy { padding: .85rem 1.35rem 0; line-height: 1.45; }
+.dialog-idea-copy p + p { margin-top: .4rem; }
+.dialog-close {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    border: 1px solid #b7c0b3;
+    border-radius: .15rem;
+    font: 400 1.55rem/1 'IBM Plex Sans', Arial, sans-serif;
+}
+.dialog-content { margin: 0; padding: .6rem 1.35rem 1.5rem; }
+.detail-field { padding: .72rem 0; border-bottom: 1px solid #d4d7ce; }
+.detail-field dt { font-weight: 700; margin-bottom: .22rem; }
+.detail-field dd { margin: 0; line-height: 1.45; }
+.detail-field p + p { margin-top: .4rem; }
+
+
+@media print {
+    .navigation, .card-dialog, .text-button { display: none !important; }
+    .slide, .slide[hidden] {
+        display: block;
+        margin: 0;
+        inline-size: 100%;
+        break-after: page;
+    }
+    .slide:last-of-type { break-after: auto; }
+    .slide .surface { min-block-size: 56.25cqw; }
+}
+
+
+.idea-grid.solo { grid-template-columns: minmax(0, 1fr); }
+.solo .idea-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    column-gap: 4cqw;
+    align-items: start;
+}
+.solo .idea-card > :not(.idea-summary) { grid-column: 1; }
+.solo .idea-summary { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; padding-top: 0; }
+
+.exeed-logo {
+    display: block;
+    inline-size: 8.9cqw;
+    block-size: auto;
+    filter: brightness(0);
+}
+.identity { gap: 1.08cqw; }
+.slide:not(.brand-dark) {
+    background: #faf9f7;
+    color: #181b1d;
+}
+.slide:not(.brand-dark) .product-box {
+    background: #eceef0;
+    border-color: #777f85;
+}
+.slide:not(.brand-dark) .idea-card,
+.slide:not(.brand-dark) .case-card { border-color: #3c444a; }
+.slide:not(.brand-dark) a,
+.slide:not(.brand-dark) .text-button {
+    color: #263f4b;
+    text-decoration-color: #7c8a92;
+}
+
+.slide.brand-dark { background: #181b1d; color: #fff; }
+.brand-dark .masthead { border-color: #687278; }
+.brand-dark .exeed-logo { filter: none; }
+.brand-dark .logo { filter: brightness(0) invert(1); }
+.brand-dark .label,
+.brand-dark .cross,
+.brand-dark .folio,
+.brand-dark .formats,
+.brand-dark .rubric-description { color: #d5dde0; }
+.brand-dark a,
+.brand-dark .text-button {
+    color: #e4eff3;
+    text-decoration-color: #9fabb2;
+}
+.brand-dark .column,
+.brand-dark .idea-card { border-color: #96a2a9; }
+.brand-dark .case,
+.brand-dark .product-box {
+    background: #262d31;
+    border-color: #a5b4bc;
+}
+.brand-dark .text-button:focus-visible,
+.brand-dark a:focus-visible { outline-color: #ced9df; }
+
+#slide-2 .solo .idea-card {
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    grid-template-rows: repeat(3, max-content) minmax(min-content, 1fr);
+    align-content: start;
+}
+.brand-photo { margin: 0; }
+.brand-photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+}
+.brand-photo figcaption {
+    font-size: .87cqw;
+    line-height: 1.28;
+    margin-top: .31cqw;
+    color: #48545c;
+}
+.brand-dark .brand-photo figcaption { color: #d5dde0; }
+.rx-photo { margin-bottom: .82cqw; }
+.rx-photo img { aspect-ratio: 1.70; object-position: 50% 68%; }
+
+#slide-4 .deck-intro { padding: 1.47cqw 0 1.17cqw; }
+#slide-4 .deck-heading { font-size: 4.1cqw; }
+#slide-4 .lead { margin-top: .48cqw; font-size: 1.42cqw; }
+.case-grid.case-emphasis {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: .9cqw 3.24cqw;
+    align-items: start;
+}
+.case-emphasis .case-card { padding-top: .8cqw; padding-bottom: .75cqw; }
+.case-emphasis .case-featured .idea-title { font-size: 2.8cqw; }
+.case-emphasis .case-photo { margin: .15cqw 0 .64cqw; }
+.case-emphasis .case-photo img { aspect-ratio: 2.70; object-position: 50% 54%; }
+.case-emphasis .case-card > p:not(.label) { font-size: 1.18cqw; line-height: 1.31; }
+
+
+
+
+.case-list { display: grid; gap: .22cqw; }
+.case-list .case-card { padding-block: .48cqw .42cqw; }
+.case-list .idea-title { margin: .2cqw 0 .32cqw; font-size: 1.86cqw; line-height: 1.04; }
+.case-emphasis .case-list .case-card > p:not(.label) { margin-bottom: 0; font-size: 1.08cqw; line-height: 1.24; }
+.case-list .idea-title a { font: inherit; color: inherit; text-decoration: none; }
+.case-list .idea-title a:hover, .case-list .idea-title a:focus-visible { text-decoration: underline; }
+.case-list .idea-title .arrow { font-size: .55em; vertical-align: .22em; }
+
+
+</style>
+<style>.navigation{flex-wrap:wrap}.alfa-appendix{aspect-ratio:16/9}</style><style id="final-16x9">
+.slide{aspect-ratio:16/9}
+.slide>.surface{height:56.25cqw;min-height:56.25cqw}
+.alfa-appendix>iframe{width:100%;height:100%;aspect-ratio:16/9}
+</style><style id="fit-entire-canvas">
+html{width:100%;height:100%;overflow:hidden}
+body{width:100%;height:100svh;min-height:0;margin:0;padding:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;overflow:hidden}
+.deck{width:100%;height:calc(810px * var(--presentation-scale,1));position:relative;flex:none}
+.deck>.slide{position:absolute;left:50%;top:0;width:1440px!important;inline-size:1440px!important;height:810px!important;block-size:810px!important;min-height:0!important;margin:0!important;aspect-ratio:16/9;transform:translateX(-50%) scale(var(--presentation-scale,1));transform-origin:top center;overflow:hidden}
+.deck>.slide>.surface{height:810px!important;min-height:810px!important}
+.navigation{position:static!important;flex:none;display:flex;flex-wrap:nowrap!important;width:100%;max-width:100%;min-height:40px;height:40px;justify-content:center;gap:3px;padding:2px 4px;overflow-x:auto;overflow-y:hidden;border:0;background:transparent}
+.navigation button{flex:none;min-width:30px;min-height:30px;padding:4px;font-size:13px}
+.alfa-appendix>iframe{width:1440px!important;height:810px!important;display:block;border:0}
+@media print{html,body{height:auto;overflow:visible;padding:0;display:block}.deck{height:auto}.deck>.slide{position:static!important;transform:none!important;width:16in!important;height:9in!important;inline-size:16in!important;block-size:9in!important}.navigation{display:none!important}}
+</style><style id="white-slides-3-15">
+#slide-3,#slide-4,#slide-5,#slide-6,#slide-7,#slide-8,#slide-9,#slide-10,#slide-11,#slide-12,#slide-13,#slide-14,#slide-15{background:#fff!important;color:#181b1d}
+#slide-3 > .surface,#slide-4 > .surface,#slide-5 > .surface,#slide-6 > .surface,#slide-7 > .surface,#slide-8 > .surface,#slide-9 > .surface,#slide-10 > .surface,#slide-11 > .surface,#slide-12 > .surface,#slide-13 > .surface,#slide-14 > .surface,#slide-15 > .surface{background:#fff!important}
+</style></head>
+<body>
+<main class="deck" aria-label="Презентация EXEED и «Сноба» — 2027">
+<section class="slide brand-dark" id="slide-1" aria-labelledby="why-snob">
+    <section class="surface">
+        <header class="masthead">
+            <div class="identity">
+                <img class="exeed-logo" src="../shared-assets/9a9be30e33a958ea8e3c447a3bc923d0b5830ae3d2ffd00442fcebe686638e09.svg" width="126" height="14" alt="EXEED">
+                <span class="cross" aria-hidden="true">×</span>
+                <img class="logo" src="../shared-assets/ed166c230b6f9e8ce29006389e17a423383359648d8b2e767d16d4bdb658160b.png" width="923" height="270" alt="Сноб">
+            </div>
+            <p class="label">Предложение на 2027 год</p>
+        </header>
+
+        <div class="intro">
+            <h1 id="why-snob">Почему «Сноб»?</h1>
+            <p class="lead">«Сноб» пишет о том, как технологии меняют повседневную жизнь. Для&nbsp;EXEED раскрываем эту тему через дизайн автомобиля, истории людей и маршруты по России.</p>
+        </div>
+
+        <div class="proof">
+            <article class="column">
+                <h2>Дизайн и технологии</h2>
+                <p>Объясняем, как устроены инженерные решения и что они меняют для человека за рулём.</p>
+                <a href="https://snob.ru/society/vzgliad-v-poslezavtra-kak-budet-vygliadet-transport-budushchego/" target="_blank" rel="noopener">Каким будет транспорт будущего <span class="arrow" aria-hidden="true">↗</span></a>
+            </article>
+            <article class="column">
+                <h2>Люди и культура</h2>
+                <p>Открываем новые имена и рассказываем о людях, которые собирают искусство или продолжают семейное дело.</p>
+                <a href="https://snob.ru/115/o-doverii-i-intuitsii-kak-alina-pinskaia-sobiraet-iskusstvo/" target="_blank" rel="noopener">Как Алина Пинская собирает искусство <span class="arrow" aria-hidden="true">↗</span></a>
+            </article>
+            <article class="column">
+                <h2>Маршруты по России</h2>
+                <p>Собираем маршруты вокруг мест и людей, ради которых стоит отправиться в дорогу.</p>
+                <a href="https://snob.ru/travel/poluostrov-sokrovishch-krasnodarskogo-kraia-gid-dlia-puteshestviia-po-tamani/" target="_blank" rel="noopener">Гид по Таманскому полуострову <span class="arrow" aria-hidden="true">↗</span></a>
+            </article>
+        </div>
+
+        <aside class="case" aria-label="Опыт работы с EXEED">
+            <h2 class="label">EXEED × Cosmoscow · 2024</h2>
+            <p>«Сноб» опубликовал <a href="https://snob.ru/art/avtomobil-kak-predmet-iskusstva-khudozhnik-anton-bundenko-o-kollaboratsii-s-exeed-i-uchastii-v-cosmoscow/" target="_blank" rel="noopener">интервью с Антоном Бунденко <span class="arrow" aria-hidden="true">↗</span></a> о его проекте с EXEED для ярмарки.</p>
+        </aside>
+
+        <footer class="footer">
+            <p class="formats">4 идеи · 8 разворотов в журнале · 4 материала на snob.ru · главная страница и соцсети</p>
+            <span class="folio" aria-label="Слайд 1">01</span>
+        </footer>
+    </section>
+</section>
+
+<section class="slide idea-slide brand-dark" id="slide-2" aria-labelledby="heading-2">
+    <div class="surface">
+        
+        <header class="masthead">
+            <div class="identity">
+                <img class="exeed-logo" src="../shared-assets/9a9be30e33a958ea8e3c447a3bc923d0b5830ae3d2ffd00442fcebe686638e09.svg" width="126" height="14" alt="EXEED">
+                <span class="cross" aria-hidden="true">×</span>
+                <img class="logo" src="../shared-assets/ed166c230b6f9e8ce29006389e17a423383359648d8b2e767d16d4bdb658160b.png" width="923" height="270" alt="Сноб">
+            </div>
+            <h1 class="label" id="heading-2">Искусство технологий</h1>
+        </header>
+        <div class="idea-grid solo">
+            
+            <article class="idea-card">
+                <div class="rubric-block">
+                    <p class="label">Рубрика</p>
+                    <p class="rubric-name">Право хода · Как это устроено?</p>
+                    <p class="rubric-description">Материалы «Сноба» об автомобилях и мобильности. Рассказываем, как устройство машины влияет на выбор и повседневный опыт водителя.</p>
+                </div>
+                <p class="label idea-label">Идея</p>
+                <h2 class="idea-title">Как создают форму и пространство нового автомобиля</h2>
+                <div class="idea-text"><p>Инженер на примере EXEED RX показывает, как расположение приборов и элементов управления помогает водителю считывать информацию за рулём.</p></div>
+                <div class="idea-summary">
+                    <figure class="brand-photo rx-photo">
+                        <img src="../shared-assets/b817cec2b8212e453b3f666b36c78c19ae7e593fb0ff0246f845e3c5275a147b.jpg" width="1600" height="1200" alt="Вид с места водителя EXEED RX. Видны руль, панель приборов и проекционный дисплей">
+                        <figcaption>Водительское место EXEED RX · <a href="https://exeed-tver.ru/news/pribornaia-panel-exeed-rx/" target="_blank" rel="noopener">EXEED Центр ВИП-Авто</a></figcaption>
+                    </figure>
+                    <div class="product-box">
+                        <p><strong><a href="https://exeed.ru/cars/rx/" target="_blank" rel="noopener">EXEED RX</a></strong> · изогнутый сдвоенный экран и организация места водителя</p>
+                        <p><strong>Участие EXEED</strong> · Предоставить RX и помочь получить эскизы и комментарии команды разработки.</p>
+                        
+                    </div>
+                    <div class="idea-meta"><p>«Техническая эстетика» — визуальный разбор с эскизом, фотографиями и схемой.</p></div>
+                    <div class="idea-actions">
+                        <a href="https://snob.ru/indoc/tilda/1016864_153733526.html?t=1783960767542" target="_blank" rel="noopener">Референс&nbsp;<span class="arrow" aria-hidden="true">↗</span></a>
+                        <button type="button" class="text-button" data-idea="01" aria-label="Карточка идеи «Как создают форму и пространство нового автомобиля»">Карточка идеи</button>
+                    </div>
+                </div>
+            </article>
+            
+        </div>
+        
+        <footer class="footer">
+            <p class="formats">На каждую идею · 2 разворота в журнале · материал на snob.ru · анонс на главной и в соцсетях</p>
+            <span class="folio" aria-label="Слайд 2">02</span>
+        </footer>
+    </div>
+</section>
+
+
+
+<section class="slide idea-slide brand-dark" id="slide-3" aria-labelledby="heading-3">
+    <div class="surface">
+        
+        <header class="masthead">
+            <div class="identity">
+                <img class="exeed-logo" src="../shared-assets/9a9be30e33a958ea8e3c447a3bc923d0b5830ae3d2ffd00442fcebe686638e09.svg" width="126" height="14" alt="EXEED">
+                <span class="cross" aria-hidden="true">×</span>
+                <img class="logo" src="../shared-assets/ed166c230b6f9e8ce29006389e17a423383359648d8b2e767d16d4bdb658160b.png" width="923" height="270" alt="Сноб">
+            </div>
+            <h1 class="label" id="heading-3">Путешествия и культура</h1>
+        </header>
+        <div class="idea-grid trio">
+            
+            <article class="idea-card">
+                <div class="rubric-block">
+                    <p class="label">Рубрика</p>
+                    <p class="rubric-name">По России с любовью</p>
+                    <p class="rubric-description">Путешествия по России через места, людей и местные истории. Даём маршрут и практическую информацию: как добраться, где остановиться и какие сервисы доступны.</p>
+                </div>
+                <p class="label idea-label">Идея</p>
+                <h2 class="idea-title">Ради этого стоит приехать</h2>
+                <div class="idea-text"><p>Местный герой предлагает места в своём городе и объясняет, почему выбрал именно их. Редактор «Сноба» проезжает этот маршрут на EXEED VX и собирает путеводитель с картой и практической информацией. Героя ищем среди авторов городских проектов, в том числе участников «Сделано в России».</p></div>
+                <div class="idea-summary">
+                    <div class="product-box">
+                        <p><strong><a href="https://exeed.ru/cars/vx-fl/" target="_blank" rel="noopener">EXEED VX</a></strong> · семь мест, полный привод и трансформация задних рядов</p>
+                        <p><strong>Участие EXEED</strong> · Предоставить VX для редакционной поездки по маршруту героя.</p>
+                        
+                    </div>
+                    <div class="idea-meta"><p>Репортаж-путеводитель с картой и фотографиями.</p></div>
+                    <div class="idea-actions">
+                        <a href="https://snob.ru/travel/poluostrov-sokrovishch-krasnodarskogo-kraia-gid-dlia-puteshestviia-po-tamani/" target="_blank" rel="noopener">Референс&nbsp;<span class="arrow" aria-hidden="true">↗</span></a>
+                        <button type="button" class="text-button" data-idea="03" aria-label="Карточка идеи «Ради этого стоит приехать»">Карточка идеи</button>
+                    </div>
+                </div>
+            </article>
+            <article class="idea-card">
+                <div class="rubric-block">
+                    <p class="label">Рубрика</p>
+                    <p class="rubric-name">Коллекционеры</p>
+                    <p class="rubric-description">В интервью с владельцем разбираем историю частного собрания: как он выбирает произведения и как меняется его вкус. Показываем предметы коллекции и через их истории раскрываем интересы героя.</p>
+                </div>
+                <p class="label idea-label">Идея</p>
+                <h2 class="idea-title">Как складывается собственный вкус</h2>
+                <div class="idea-text"><p>Коллекционер показывает работы, которые изменили его представление об искусстве. На примере одной работы рассказываем, как он её нашёл и почему включил в собрание. Если история этой работы ведёт к художнику или на выставку, снимаем поездку на EXEED RX как часть сюжета.</p></div>
+                <div class="idea-summary">
+                    <div class="product-box">
+                        <p><strong><a href="https://exeed.ru/cars/rx/" target="_blank" rel="noopener">EXEED RX</a></strong> · автомобиль для поездки к художнику или на выставку</p>
+                        <p><strong>Участие EXEED</strong> · Поддержать публикацию и предоставить RX для поездки, связанной с выбранной работой.</p>
+                        
+                    </div>
+                    <div class="idea-meta"><p>Интервью с предметной фотосъёмкой.</p></div>
+                    <div class="idea-actions">
+                        <a href="https://snob.ru/115/o-doverii-i-intuitsii-kak-alina-pinskaia-sobiraet-iskusstvo/" target="_blank" rel="noopener">Референс&nbsp;<span class="arrow" aria-hidden="true">↗</span></a>
+                        <button type="button" class="text-button" data-idea="06" aria-label="Карточка идеи «Как складывается собственный вкус»">Карточка идеи</button>
+                    </div>
+                </div>
+            </article>
+            <article class="idea-card">
+                <div class="rubric-block">
+                    <p class="label">Рубрика</p>
+                    <p class="rubric-name">Династии</p>
+                    <p class="rubric-description">Рассказываем, как в семье передают дело, капитал и мастерство. Представители разных поколений объясняют, как готовят преемника. Показываем, что он сохраняет и что меняет. Используем семейные фотографии.</p>
+                </div>
+                <p class="label idea-label">Идея</p>
+                <h2 class="idea-title">Что передаётся вместе с музыкой</h2>
+                <div class="idea-text"><p>Два поколения музыкальной семьи разбирают одно произведение или исполнительский приём. На семейных записях слышно, что младший музыкант перенял у старшего и что изменил в своей трактовке. Разговор дополняют семейные фотографии и поездка на репетицию на EXEED VX.</p></div>
+                <div class="idea-summary">
+                    <div class="product-box">
+                        <p><strong><a href="https://exeed.ru/cars/vx-fl/" target="_blank" rel="noopener">EXEED VX President</a></strong> · шесть мест и капитанские кресла с электрорегулировками</p>
+                        <p><strong>Участие EXEED</strong> · Предложить кандидатов и предоставить VX для поездки семьи на репетицию.</p>
+                        
+                    </div>
+                    <div class="idea-meta"><p>Интервью-диалог с семейным архивом.</p></div>
+                    <div class="idea-actions">
+                        <a href="https://snob.ru/112/konstantin-raikin-ia-do-sikh-por-uznaiu-v-sebe-papino-i-mamino/" target="_blank" rel="noopener">Референс&nbsp;<span class="arrow" aria-hidden="true">↗</span></a>
+                        <button type="button" class="text-button" data-idea="07" aria-label="Карточка идеи «Что передаётся вместе с музыкой»">Карточка идеи</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <footer class="footer">
+            <p class="formats">На каждую идею · 2 разворота в журнале · материал на snob.ru · анонс на главной и в соцсетях</p>
+            <span class="folio" aria-label="Слайд 3">03</span>
+        </footer>
+    </div>
+</section>
+
+<section class="slide cases-slide" id="slide-4" aria-labelledby="heading-4">
+<style>
+#slide-4 .surface{height:56.25cqw;min-height:56.25cqw;padding:2.1cqw 4.4cqw 1.8cqw}
+#slide-4 .deck-intro{padding:1.1cqw 0 1.15cqw}
+#slide-4 .deck-heading{font-size:3.3cqw}
+#slide-4 .lead{font-size:1.1cqw;margin-top:.35cqw}
+#slide-4 .nine-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,12.65cqw);gap:1cqw 1.8cqw}
+#slide-4 .auto-case{position:relative;display:grid;grid-template-rows:7.15cqw 1fr;min-width:0;border-top:1px solid #aab0b2;padding-top:.35cqw;gap:.35cqw}
+#slide-4 .auto-case-photo{width:100%;height:7.15cqw;object-fit:contain;background:#e9ebeb;display:block}
+#slide-4 .auto-case-copy{min-width:0;display:flex;flex-direction:column;gap:.1cqw}
+#slide-4 .auto-case-label{font-size:.66cqw;line-height:1.1;letter-spacing:.06em;color:#59636a;text-transform:uppercase}
+#slide-4 .auto-case-title{font-size:1.22cqw;line-height:1.15;letter-spacing:-.018em;margin:0}
+#slide-4 .auto-case-title a{font:inherit;color:inherit;text-decoration:none}
+#slide-4 .auto-case-title a::after{content:"";position:absolute;inset:0;z-index:1}
+#slide-4 .auto-case-description{font-size:.86cqw;line-height:1.22;margin:0}
+#slide-4 .auto-case-open{position:relative;z-index:2;align-self:flex-start;font-size:.79cqw;line-height:1.2;font-weight:700;margin-top:auto}
+#slide-4 .auto-case:has(a:focus-visible){outline:2px solid #526b4e;outline-offset:3px}
+#slide-4 .auto-case:hover .auto-case-title{text-decoration:underline}
+#slide-4 .footer{padding-top:.8cqw}
+#slide-4 .formats{font-size:.8cqw}
+
+</style><div class="surface">        <header class="masthead">
+            <div class="identity">
+                <img class="exeed-logo" src="../shared-assets/9a9be30e33a958ea8e3c447a3bc923d0b5830ae3d2ffd00442fcebe686638e09.svg" width="126" height="14" alt="EXEED">
+                <span class="cross" aria-hidden="true">×</span>
+                <img class="logo" src="../shared-assets/ed166c230b6f9e8ce29006389e17a423383359648d8b2e767d16d4bdb658160b.png" width="923" height="270" alt="Сноб">
+            </div>
+            <p class="label">Предложение на 2027 год</p>
+        </header>
+<header class="deck-intro"><h1 class="deck-heading" id="heading-4">Автомобильные кейсы «Сноба»</h1><p class="lead">Инженерия и дизайн, тест-драйвы и маршруты по России.</p></header><div class="nine-cases"><article class="auto-case"><img class="auto-case-photo" src="../shared-assets/959d287f33d366dddfc40c6a6cd3cddfb5a840ee6102c9232c6a9b6dba655c22.jpg" alt="Антон Бунденко у стенда EXEED на Cosmoscow"><div class="auto-case-copy"><p class="auto-case-label">Интервью · 2024</p><h2 class="auto-case-title"><a href="https://snob.ru/art/avtomobil-kak-predmet-iskusstva-khudozhnik-anton-bundenko-o-kollaboratsii-s-exeed-i-uchastii-v-cosmoscow/" target="_blank" rel="noopener noreferrer">EXEED × Cosmoscow</a></h2><p class="auto-case-description">Антон Бунденко — об искусстве и технологиях в коллаборации с EXEED.</p><a class="auto-case-open" href="https://snob.ru/art/avtomobil-kak-predmet-iskusstva-khudozhnik-anton-bundenko-o-kollaboratsii-s-exeed-i-uchastii-v-cosmoscow/" target="_blank" rel="noopener noreferrer">Открыть материал ↗</a></div></article><article class="auto-case"><img class="auto-case-photo" src="../shared-assets/e369fb5543357cfae47a3876c472ab211b77ed7c67e793746c89e8b7b36cbae6.jpg" alt="Автомобили Bentley на заводе в Кру"><div class="auto-case-copy"><p class="auto-case-label">Репортаж · 2019</p><h2 class="auto-case-title"><a href="https://snob.ru/news/181082/" target="_blank" rel="noopener noreferrer">Bentley: стежки и корешки</a></h2><p class="auto-case-description">Денис Орлов на заводе Bentley в Кру: как создают автомобиль.</p><a class="auto-case-open" href="https://snob.ru/news/181082/" target="_blank" rel="noopener noreferrer">Открыть материал ↗</a></div></article><article class="auto-case"><img class="auto-case-photo" src="../shared-assets/8349065a21f0a54eda52e746ca64cd742e7b39ddb474c2138e0e3d96c450169e.jpg" alt="Участники тест-драйва Jaguar Land Rover, фото Олега Бородина"><div class="auto-case-copy"><p class="auto-case-label">Клубный тест-драйв · 2014</p><h2 class="auto-case-title"><a href="https://snob.ru/news/52161/" target="_blank" rel="noopener noreferrer">Jaguar Land Rover</a></h2><p class="auto-case-description">Участники «Сноба» тестируют Range Rover и Jaguar в центре Москвы.</p><a class="auto-case-open" href="https://snob.ru/news/52161/" target="_blank" rel="noopener noreferrer">Открыть материал ↗</a></div></article><article class="auto-case"><img class="auto-case-photo" src="../shared-assets/aabb2eaa114f8be15c9c02c8e1b4c979cdab1062570e90a9cb60b99b764d267a.jpg" alt="Центральная консоль CHERY из публикации о зимнем тест-драйве"><div class="auto-case-copy"><p class="auto-case-label">Тест-драйв · 2024</p><h2 class="auto-case-title"><a href="https://snob.ru/indoc/tilda/1016864_42997544.html" target="_blank" rel="noopener noreferrer">Гибриды CHERY зимой</a></h2><p class="auto-case-description">Команда «Сноба» испытывает гибридные CHERY TIGGO зимой.</p><a class="auto-case-open" href="https://snob.ru/indoc/tilda/1016864_42997544.html" target="_blank" rel="noopener noreferrer">Открыть материал ↗</a></div></article><article class="auto-case"><img class="auto-case-photo" src="../shared-assets/79f3fa6f796a9d3eb87fd719cedcbea04c452c926d364aea95762654651582b0.jpg" alt="Audi A6 на дороге из публикации Сноба"><div class="auto-case-copy"><p class="auto-case-label">Тест-драйв · 2019</p><h2 class="auto-case-title"><a href="https://snob.ru/entry/185589/" target="_blank" rel="noopener noreferrer">Audi A6: прообраз беспилотника</a></h2><p class="auto-case-description">Сергей Цехмистренко испытывает обновлённый Audi A6.</p><a class="auto-case-open" href="https://snob.ru/entry/185589/" target="_blank" rel="noopener noreferrer">Открыть материал ↗</a></div></article><article class="auto-case"><img class="auto-case-photo" src="../shared-assets/54a5334668062d9af90a20dc3ecf1f41b1ebe4fce161adf742e971737a89e965.jpg" alt="Audi Q8 на португальском побережье"><div class="auto-case-copy"><p class="auto-case-label">Тест-драйв · 2019</p><h2 class="auto-case-title"><a href="https://snob.ru/news/172590/" target="_blank" rel="noopener noreferrer">Audi Q8 в Португалии</a></h2><p class="auto-case-description">Португальские «покатушки» немца из Братиславы.</p><a class="auto-case-open" href="https://snob.ru/news/172590/" target="_blank" rel="noopener noreferrer">Открыть материал ↗</a></div></article><article class="auto-case"><img class="auto-case-photo" src="../shared-assets/ea824ad7071353e09b1c900280300ffaf9fba99915f87734a44fa866dfc45f2e.jpg" alt="Lexus RX 350 на Ибице"><div class="auto-case-copy"><p class="auto-case-label">Тест-драйв · 2019</p><h2 class="auto-case-title"><a href="https://snob.ru/news/186887/" target="_blank" rel="noopener noreferrer">Lexus RX 350 на Ибице</a></h2><p class="auto-case-description">«Автомобиль с острова»: знакомство с обновлённым Lexus RX.</p><a class="auto-case-open" href="https://snob.ru/news/186887/" target="_blank" rel="noopener noreferrer">Открыть материал ↗</a></div></article><article class="auto-case"><img class="auto-case-photo" src="../shared-assets/7cfa77fa28257a135917b6ee910159e61bd346d868007d483e7d2ebdb1ee012b.jpg" alt="Volvo XC 90 в Мурманской области"><div class="auto-case-copy"><p class="auto-case-label">Тест-драйв · 2019</p><h2 class="auto-case-title"><a href="https://snob.ru/entry/185026/" target="_blank" rel="noopener noreferrer">Volvo XC 90: Баренцево море</a></h2><p class="auto-case-description">Между шведским молотом и мурманской наковальней.</p><a class="auto-case-open" href="https://snob.ru/entry/185026/" target="_blank" rel="noopener noreferrer">Открыть материал ↗</a></div></article><article class="auto-case"><img class="auto-case-photo" src="../shared-assets/dba41dc631b70675e138c90020a1bb2c7ada974b26504ee0e049bccb0837303a.jpg" alt="Красный седан Omoda S5 у маяка"><div class="auto-case-copy"><p class="auto-case-label">Тест-драйв · 2023</p><h2 class="auto-case-title"><a href="https://snob.ru/cars/dvojstvennaya-natura-test-drajv-sedana-omoda-s5/" target="_blank" rel="noopener noreferrer">Двойственная натура Omoda S5</a></h2><p class="auto-case-description">Александр Катаев едет из Москвы в Нижний Новгород на Omoda S5.</p><a class="auto-case-open" href="https://snob.ru/cars/dvojstvennaya-natura-test-drajv-sedana-omoda-s5/" target="_blank" rel="noopener noreferrer">Открыть материал ↗</a></div></article></div><footer class="footer"><p class="formats">Опубликованные материалы «Сноба» · 2014–2024</p><span class="folio" aria-label="Слайд 4">04</span></footer></div></section>
+
+<section class="slide alfa-appendix" id="slide-5" aria-label="Альфа: Сноб №117 — Фантазёры"><iframe title="Альфа — страница 12: Сноб №117 — Фантазёры" data-alfa-page="12" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-6" aria-label="Альфа: Сноб №117 — Герои номера"><iframe title="Альфа — страница 13: Сноб №117 — Герои номера" data-alfa-page="13" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-7" aria-label="Альфа: Сноб №117 — В номере"><iframe title="Альфа — страница 14: Сноб №117 — В номере" data-alfa-page="14" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-8" aria-label="Альфа: Сноб №117 — Распространение"><iframe title="Альфа — страница 15: Сноб №117 — Распространение" data-alfa-page="15" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-9" aria-label="Альфа: Сноб №117 — Дедлайны"><iframe title="Альфа — страница 16: Сноб №117 — Дедлайны" data-alfa-page="16" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-10" aria-label="Альфа: Профиль"><iframe title="Альфа — страница 17: Профиль" data-alfa-page="17" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-11" aria-label="Альфа: Аудитория"><iframe title="Альфа — страница 18: Аудитория" data-alfa-page="18" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-12" aria-label="Альфа: Культура"><iframe title="Альфа — страница 23: Культура" data-alfa-page="23" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-13" aria-label="Альфа: Наука и технологии"><iframe title="Альфа — страница 19: Наука и технологии" data-alfa-page="19" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-14" aria-label="Альфа: Бизнес"><iframe title="Альфа — страница 21: Бизнес" data-alfa-page="21" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section><section class="slide alfa-appendix" id="slide-15" aria-label="Альфа: Юность"><iframe title="Альфа — страница 22: Юность" data-alfa-page="22" style="border:0;width:100%;aspect-ratio:16/9;display:block"></iframe></section>
+</main>
+<nav class="navigation" aria-label="Слайды презентации" hidden>
+        <button type="button" class="direction" data-direction="previous" aria-label="Предыдущий слайд">‹</button>
+        
+        
+        
+        
+        
+        <button type="button" data-index="0" aria-controls="slide-1" aria-label="Слайд 1. Почему «Сноб»?" title="Почему «Сноб»?">01</button><button type="button" data-index="1" aria-controls="slide-2" aria-label="Слайд 2. Искусство технологий" title="Искусство технологий">02</button><button type="button" data-index="2" aria-controls="slide-3" aria-label="Слайд 3. Путешествия и культура" title="Путешествия и культура">03</button><button type="button" data-index="3" aria-controls="slide-4" aria-label="Слайд 4. Автомобильные кейсы" title="Автомобильные кейсы">04</button><button type="button" data-index="4" aria-controls="slide-5" aria-label="Слайд 5. Альфа — страница 12" title="Альфа — страница 12: Сноб №117 — Фантазёры">05</button><button type="button" data-index="5" aria-controls="slide-6" aria-label="Слайд 6. Альфа — страница 13" title="Альфа — страница 13: Сноб №117 — Герои номера">06</button><button type="button" data-index="6" aria-controls="slide-7" aria-label="Слайд 7. Альфа — страница 14" title="Альфа — страница 14: Сноб №117 — В номере">07</button><button type="button" data-index="7" aria-controls="slide-8" aria-label="Слайд 8. Альфа — страница 15" title="Альфа — страница 15: Сноб №117 — Распространение">08</button><button type="button" data-index="8" aria-controls="slide-9" aria-label="Слайд 9. Альфа — страница 16" title="Альфа — страница 16: Сноб №117 — Дедлайны">09</button><button type="button" data-index="9" aria-controls="slide-10" aria-label="Слайд 10. Альфа — страница 17" title="Альфа — страница 17: Профиль">10</button><button type="button" data-index="10" aria-controls="slide-11" aria-label="Слайд 11. Альфа — страница 18" title="Альфа — страница 18: Аудитория">11</button><button type="button" data-index="11" aria-controls="slide-12" aria-label="Слайд 12. Альфа — страница 23" title="Альфа — страница 23: Культура">12</button><button type="button" data-index="12" aria-controls="slide-13" aria-label="Слайд 13. Альфа — страница 19" title="Альфа — страница 19: Наука и технологии">13</button><button type="button" data-index="13" aria-controls="slide-14" aria-label="Слайд 14. Альфа — страница 21" title="Альфа — страница 21: Бизнес">14</button><button type="button" data-index="14" aria-controls="slide-15" aria-label="Слайд 15. Альфа — страница 22" title="Альфа — страница 22: Юность">15</button><button type="button" class="direction" data-direction="next" aria-label="Следующий слайд">›</button>
+</nav>
+
+<dialog class="card-dialog" aria-labelledby="dialog-title">
+    <header class="dialog-header">
+        <div>
+            <p class="label">Рубрика</p>
+            <p class="dialog-rubric"></p>
+            <p class="dialog-description"></p>
+            <p class="label dialog-idea-label"></p>
+            <h2 class="dialog-title" id="dialog-title"></h2>
+        </div>
+        <button type="button" class="dialog-close" aria-label="Закрыть карточку" autofocus>×</button>
+    </header>
+    <div class="dialog-details"></div>
+</dialog>
+<template id="detail-01" data-rubric="Право хода" data-series="Как это устроено?" data-description="Материалы «Сноба» об автомобилях и мобильности. Рассказываем, как устройство машины влияет на выбор и повседневный опыт водителя." data-label="Идея" data-title="Как создают форму и пространство нового автомобиля">
+    <div class="dialog-idea-copy"><p>Инженер на примере EXEED RX показывает, как расположение приборов и элементов управления помогает водителю считывать информацию за рулём.</p></div>
+    <dl class="dialog-content">
+        <div class="detail-field"><dt>Как раскрываем</dt><dd><p>Сопоставляем эскиз, фотографию готового салона и схему расположения приборов. Инженер объясняет, как расположение приборов и органов управления помогает считывать информацию.</p></dd></div>
+        <div class="detail-field"><dt>Герои и предмет</dt><dd><p>Инженер EXEED RX. Предмет — расположение приборов и элементов управления на месте водителя.</p></dd></div>
+        <div class="detail-field"><dt>Продукт и техническая опора</dt><dd><p>В EXEED RX два экрана объединены в изогнутый блок. Показываем, как он расположен относительно руля и остального оборудования.</p></dd></div>
+        <div class="detail-field"><dt>Участие EXEED</dt><dd><p>Предлагаем EXEED предоставить RX и помочь получить эскизы и комментарии команды разработки.</p></dd></div>
+        <div class="detail-field"><dt>Ценность для партнёра</dt><dd><p>Раскрываем концепцию EXEED «Искусство технологий» через конкретное решение в салоне RX и опыт водителя.</p></dd></div>
+        <div class="detail-field"><dt>Формат</dt><dd><p>«Техническая эстетика» — визуальный разбор с эскизом, фотографиями и схемой.</p></dd></div>
+        <div class="detail-field"><dt>Распространение и объём</dt><dd><p>2 разворота в журнале «Сноб» + 1 материал на snob.ru. Анонс материала на главной странице snob.ru и в социальных сетях издания.</p></dd></div>
+        <div class="detail-field"><dt>Референс</dt><dd><p><a href="https://snob.ru/indoc/tilda/1016864_153733526.html?t=1783960767542" target="_blank" rel="noopener">Как доехать от Москвы до Петербурга за пару часов</a>. Ориентир — объяснение транспортной технологии через устройство объекта и комментарии разработчиков.</p></dd></div>
+        <div class="detail-field"><dt>Продуктовые источники</dt><dd><p><a href="https://exeed.ru/cars/rx/" target="_blank" rel="noopener">Официальный источник технических характеристик</a>.</p></dd></div>
+        <div class="detail-field"><dt>Категория</dt><dd><p>Наука и технологии.</p></dd></div>
+    </dl>
+</template><template id="detail-03" data-rubric="По России с любовью" data-description="Путешествия по России через места, людей и местные истории. Даём маршрут и практическую информацию: как добраться, где остановиться и какие сервисы доступны." data-label="Идея" data-title="Ради этого стоит приехать">
+    <div class="dialog-idea-copy"><p>Местный герой предлагает места в своём городе и объясняет, почему выбрал именно их. Редактор «Сноба» проезжает этот маршрут на EXEED VX и собирает путеводитель с картой и практической информацией. Героя ищем среди авторов городских проектов, в том числе участников «Сделано в России».</p></div>
+    <dl class="dialog-content">
+        <div class="detail-field"><dt>Как раскрываем</dt><dd><p>Герой предлагает точки и рассказывает истории мест. Редактор проезжает маршрут, снимает остановки и собирает практическую информацию для карты.</p></dd></div>
+        <div class="detail-field"><dt>Герои и предмет</dt><dd><p>Местный культурный герой или участник «Сделано в России». Предмет — места и проекты, которые он включает в свой маршрут.</p></dd></div>
+        <div class="detail-field"><dt>Продукт и техническая опора</dt><dd><p>EXEED VX с семиместным салоном. Полный привод и трансформация задних рядов позволяют раскрыть автомобиль через поездку с пассажирами и багажом.</p></dd></div>
+        <div class="detail-field"><dt>Участие EXEED</dt><dd><p>Предлагаем EXEED предоставить VX для редакционной поездки по маршруту героя.</p></dd></div>
+        <div class="detail-field"><dt>Ценность для партнёра</dt><dd><p>В редакционной поездке показываем, как в VX размещаются пассажиры и багаж.</p></dd></div>
+        <div class="detail-field"><dt>Формат</dt><dd><p>Репортаж-путеводитель. Авторский маршрут с картой и фотографиями.</p></dd></div>
+        <div class="detail-field"><dt>Распространение и объём</dt><dd><p>2 разворота в журнале «Сноб» + 1 материал на snob.ru. Анонс материала на главной странице snob.ru и в социальных сетях издания.</p></dd></div>
+        <div class="detail-field"><dt>Референс</dt><dd><p><a href="https://snob.ru/travel/poluostrov-sokrovishch-krasnodarskogo-kraia-gid-dlia-puteshestviia-po-tamani/" target="_blank" rel="noopener">Полуостров сокровищ Краснодарского края. Гид для путешествия по Тамани</a>. Ориентир — соединение культурных мест с практической информацией для поездки.</p></dd></div>
+        <div class="detail-field"><dt>Продуктовые источники</dt><dd><p><a href="https://exeed.ru/cars/vx-fl/" target="_blank" rel="noopener">Официальный источник технических характеристик</a>.</p></dd></div>
+        <div class="detail-field"><dt>Категория</dt><dd><p>Город.</p></dd></div>
+    </dl>
+</template><template id="detail-06" data-rubric="Коллекционеры" data-description="В интервью с владельцем разбираем историю частного собрания: как он выбирает произведения и как меняется его вкус. Показываем предметы коллекции и через их истории раскрываем интересы героя." data-label="Идея" data-title="Как складывается собственный вкус">
+    <div class="dialog-idea-copy"><p>Коллекционер показывает работы, которые изменили его представление об искусстве. На примере одной работы рассказываем, как он её нашёл и почему включил в собрание. Если история этой работы ведёт к художнику или на выставку, снимаем поездку на EXEED RX как часть сюжета.</p></div>
+    <dl class="dialog-content">
+        <div class="detail-field"><dt>Как раскрываем</dt><dd><p>Снимаем коллекционера среди предметов его собрания. Подробно прослеживаем историю одной работы. Поездка входит в материал, если она помогает раскрыть эту историю.</p></dd></div>
+        <div class="detail-field"><dt>Герои и предмет</dt><dd><p>Владелец частного собрания. Предмет — работы, которые изменили его выбор, и история одной такой работы.</p></dd></div>
+        <div class="detail-field"><dt>Продукт и техническая опора</dt><dd><p>EXEED RX может появиться в поездке героя к художнику или на выставку, связанную с работой.</p></dd></div>
+        <div class="detail-field"><dt>Участие EXEED</dt><dd><p>Предлагаем EXEED поддержать публикацию и предоставить RX для поездки, связанной с выбранной работой.</p></dd></div>
+        <div class="detail-field"><dt>Ценность для партнёра</dt><dd><p>Продолжаем художественное направление EXEED и показываем, как личный выбор коллекционера приводит его к новым работам и встречам.</p></dd></div>
+        <div class="detail-field"><dt>Формат</dt><dd><p>Интервью с предметной фотосъёмкой.</p></dd></div>
+        <div class="detail-field"><dt>Распространение и объём</dt><dd><p>2 разворота в журнале «Сноб» + 1 материал на snob.ru. Анонс материала на главной странице snob.ru и в социальных сетях издания.</p></dd></div>
+        <div class="detail-field"><dt>Референс</dt><dd><p><a href="https://snob.ru/115/o-doverii-i-intuitsii-kak-alina-pinskaia-sobiraet-iskusstvo/" target="_blank" rel="noopener">О доверии и интуиции. Как Алина Пинская собирает искусство</a>. Ориентир — раскрытие вкуса коллекционера через конкретные произведения.</p></dd></div>
+        <div class="detail-field"><dt>Продуктовые источники</dt><dd><p><a href="https://exeed.ru/cars/rx/" target="_blank" rel="noopener">Официальный источник технических характеристик</a>; <a href="https://exeed.ru/exeedandart/" target="_blank" rel="noopener">программа или культурные проекты бренда</a>.</p></dd></div>
+        <div class="detail-field"><dt>Категория</dt><dd><p>Культура.</p></dd></div>
+    </dl>
+</template><template id="detail-07" data-rubric="Династии" data-description="Рассказываем, как в семье передают дело, капитал и мастерство. Представители разных поколений объясняют, как готовят преемника. Показываем, что он сохраняет и что меняет. Используем семейные фотографии." data-label="Идея" data-title="Что передаётся вместе с музыкой">
+    <div class="dialog-idea-copy"><p>Два поколения музыкальной семьи разбирают одно произведение или исполнительский приём. На семейных записях слышно, что младший музыкант перенял у старшего и что изменил в своей трактовке. Разговор дополняют семейные фотографии и поездка на репетицию на EXEED VX.</p></div>
+    <dl class="dialog-content">
+        <div class="detail-field"><dt>Как раскрываем</dt><dd><p>Записываем разговор двух поколений об одном произведении или приёме. Сопоставляем примеры из семейного архива. Поездка на репетицию становится съёмочным эпизодом.</p></dd></div>
+        <div class="detail-field"><dt>Герои и предмет</dt><dd><p>Музыканты двух поколений одной семьи. Предмет — передача конкретного исполнительского приёма или трактовки произведения.</p></dd></div>
+        <div class="detail-field"><dt>Продукт и техническая опора</dt><dd><p>EXEED VX President с шестиместным салоном. Капитанские кресла второго ряда с электрорегулировками позволяют раскрыть пространство для пассажиров.</p></dd></div>
+        <div class="detail-field"><dt>Участие EXEED</dt><dd><p>Предлагаем EXEED предложить кандидатов и предоставить VX для поездки семьи на репетицию.</p></dd></div>
+        <div class="detail-field"><dt>Ценность для партнёра</dt><dd><p>Музыкальное направление EXEED связано с передачей мастерства. Поездка на репетицию показывает пассажирское пространство VX в семейном сценарии.</p></dd></div>
+        <div class="detail-field"><dt>Формат</dt><dd><p>Интервью-диалог с семейным архивом.</p></dd></div>
+        <div class="detail-field"><dt>Распространение и объём</dt><dd><p>2 разворота в журнале «Сноб» + 1 материал на snob.ru. Анонс материала на главной странице snob.ru и в социальных сетях издания.</p></dd></div>
+        <div class="detail-field"><dt>Референс</dt><dd><p><a href="https://snob.ru/112/konstantin-raikin-ia-do-sikh-por-uznaiu-v-sebe-papino-i-mamino/" target="_blank" rel="noopener">Константин Райкин: «Я до сих пор узнаю в себе папино и мамино»</a>. Ориентир — разговор о семейном наследии через личные воспоминания и профессиональный опыт.</p></dd></div>
+        <div class="detail-field"><dt>Продуктовые источники</dt><dd><p><a href="https://exeed.ru/cars/vx-fl/" target="_blank" rel="noopener">Официальный источник технических характеристик</a>; <a href="https://exeed.ru/exeedandart/" target="_blank" rel="noopener">программа или культурные проекты бренда</a>.</p></dd></div>
+        <div class="detail-field"><dt>Категория</dt><dd><p>Общество.</p></dd></div>
+    </dl>
+</template>
+<script>
+(() => {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const navigation = document.querySelector('.navigation');
+    const numbered = Array.from(navigation.querySelectorAll('[data-index]'));
+    const previous = navigation.querySelector('[data-direction="previous"]');
+    const next = navigation.querySelector('[data-direction="next"]');
+    const dialog = document.querySelector('.card-dialog');
+    const dialogTitle = dialog.querySelector('.dialog-title');
+    const dialogRubric = dialog.querySelector('.dialog-rubric');
+    const dialogDescription = dialog.querySelector('.dialog-description');
+    const dialogIdeaLabel = dialog.querySelector('.dialog-idea-label');
+    const dialogContent = dialog.querySelector('.dialog-details');
+    let index = 0;
+    let opener;
+
+    function showSlide(position, updateHash = false) {
+        index = Math.min(slides.length - 1, Math.max(0, position));
+        for (const [current, slide] of slides.entries()) {
+            const active = current === index;
+            slide.hidden = !active;
+            if (active) numbered[current].setAttribute('aria-current', 'page');
+            else numbered[current].removeAttribute('aria-current');
+        }
+        previous.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        if (updateHash) {
+            history.replaceState(null, '', '#' + slides[index].id);
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function readHash() {
+        return Math.max(0, slides.findIndex(slide => '#' + slide.id === location.hash));
+    }
+
+    navigation.hidden = false;
+    showSlide(readHash());
+    for (const [position, button] of numbered.entries()) {
+        button.addEventListener('click', () => showSlide(position, true));
+    }
+    previous.addEventListener('click', () => showSlide(index - 1, true));
+    next.addEventListener('click', () => showSlide(index + 1, true));
+    window.addEventListener('hashchange', () => showSlide(readHash()));
+
+    document.addEventListener('keydown', event => {
+        if (dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+        const position = {
+            ArrowLeft: index - 1,
+            ArrowRight: index + 1,
+            PageUp: index - 1,
+            PageDown: index + 1,
+            Home: 0,
+            End: slides.length - 1
+        }[event.key];
+        if (position === undefined) return;
+        event.preventDefault();
+        showSlide(position, true);
+    });
+
+    for (const button of document.querySelectorAll('[data-idea]')) {
+        button.addEventListener('click', () => {
+            const template = document.getElementById('detail-' + button.dataset.idea);
+            dialogRubric.textContent = [template.dataset.rubric, template.dataset.series].filter(Boolean).join(' · ');
+            dialogDescription.textContent = template.dataset.description;
+            dialogIdeaLabel.textContent = template.dataset.label;
+            dialogTitle.textContent = template.dataset.title;
+            dialogContent.replaceChildren(template.content.cloneNode(true));
+            opener = button;
+            if (typeof dialog.showModal === 'function') {
+                dialog.showModal();
+                dialog.scrollTop = 0;
+            } else dialog.setAttribute('open', '');
+        });
+    }
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => opener?.focus());
+})();
+
+</script>
+<script type="application/json" id="alfa-docs"></script><script>(()=>{function load(){document.querySelectorAll('.alfa-appendix:not([hidden]) iframe').forEach(frame=>{if(!frame.getAttribute('src'))frame.src='assets/alfa-page-'+frame.dataset.alfaPage+'.html';});}const deck=document.querySelector('main.deck');if(deck)new MutationObserver(load).observe(deck,{subtree:true,attributes:true,attributeFilter:['hidden']});load();})();</script><script>(()=>{function fitPresentation(){const scale=Math.max(.05,Math.min((innerWidth-16)/1440,(innerHeight-64)/810));document.documentElement.style.setProperty('--presentation-scale',scale)}addEventListener('resize',fitPresentation);fitPresentation()})();</script><style id="exeed-official-design">@font-face{font-family:ExeedText;font-weight:400;src:url(../shared-assets/e7bdf1fa4c4f6f75197725116e28f7fcab2866b6caa5a2ef6d3585f4c7a55fb1.woff2) format('woff2');font-display:swap}
+@font-face{font-family:ExeedText;font-weight:700;src:url(../shared-assets/743a79ad3bb1754391d491688f4065d3d1ca34762390bde1a887eddd233d302c.woff2) format('woff2');font-display:swap}
+@font-face{font-family:ExeedTitle;font-weight:700;src:url(../shared-assets/ccdf84bebaf6738275fb0c7ec2e65113153fe1663e31f50f036a3afba65ed651.woff2) format('woff2');font-display:swap}
+
+:is(#slide-1,#slide-2,#slide-3,#slide-4){font-family:ExeedText,Arial,sans-serif}
+:is(#slide-1,#slide-2){background:#25292b}
+:is(#slide-1,#slide-2,#slide-3,#slide-4) :is(h1,.deck-heading){font-family:ExeedTitle,Arial,sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:-.02em;line-height:1.12}
+#slide-1 h1{font-size:4.65cqw;margin-bottom:1.3cqw}
+#slide-1 .intro{padding:2.7cqw 0 3cqw}
+#slide-1 .lead{font-size:1.75cqw;line-height:1.42;max-inline-size:77cqw}
+:is(#slide-1,#slide-2,#slide-3,#slide-4) :is(.label,.formats,.folio,.identity-text){font-family:ExeedText,Arial,sans-serif}
+:is(#slide-1,#slide-2,#slide-3,#slide-4) :is(.column,.idea-card,.case-card){border-top-width:1px}
+:is(#slide-1,#slide-2,#slide-3,#slide-4) .masthead{border-bottom-color:#a3a5a655}
+:is(#slide-1,#slide-2,#slide-3,#slide-4) :is(.text-button,.idea-actions a){font-family:ExeedText,Arial,sans-serif}
+#slide-1 .column h2{font-size:1.85cqw;letter-spacing:0}
+#slide-1 .column p{font-size:1.36cqw;line-height:1.45}
+#slide-1 .case{background:transparent;border-left:1px solid #a3a5a6;border-top:1px solid #a3a5a655;border-bottom:1px solid #a3a5a655;padding:1.1cqw 1.4cqw}
+#slide-2 .idea-title{font-size:2.65cqw;line-height:1.18;letter-spacing:-.015em}
+#slide-2 .rx-photo img{aspect-ratio:1.9;object-fit:contain;background:#25292b}
+#slide-2 .product-box{background:#303638;border-left-width:1px}
+#slide-3 .idea-card .idea-title{font-size:2.08cqw;line-height:1.18;letter-spacing:-.015em}
+#slide-3 .rubric-name{font-size:1.65cqw;letter-spacing:0}
+#slide-3 .product-box{background:#f4f6f8;border-left:1px solid #a3a5a6}
+#slide-3 .idea-text{font-size:1.24cqw;line-height:1.32}
+#slide-4 .surface{padding:1.8cqw 4.4cqw 1.55cqw}
+#slide-4 .deck-heading{font-size:2.65cqw;line-height:1.15}
+#slide-4 .deck-intro{padding:1cqw 0 1.05cqw}
+#slide-4 .nine-cases{grid-template-rows:repeat(3,13.05cqw);gap:.65cqw 1.8cqw}
+#slide-4 .auto-case{grid-template-rows:8.1cqw minmax(0,1fr);border-top:1px solid #c8ccce;padding-top:.3cqw;gap:.3cqw}
+#slide-4 .auto-case-photo{height:8.1cqw;background:#fff}
+#slide-4 .auto-case-copy{gap:.08cqw}
+#slide-4 .auto-case-title{font-size:1.18cqw;line-height:1.16;letter-spacing:0;font-family:ExeedText,Arial,sans-serif}
+#slide-4 .auto-case-description{font-size:.77cqw;line-height:1.2}
+#slide-4 .auto-case-label{font-size:.63cqw;line-height:1.1}
+#slide-4 .auto-case-open{font-size:.76cqw;line-height:1.15}
+#slide-4 .footer{padding-top:.55cqw}
+</style><style id="slide3-aligned-dark">
+#slide-3,#slide-3>.surface{background:#181b1d!important;color:#fff!important}
+#slide-3 .masthead{border-color:#687278}
+#slide-3 .exeed-logo{filter:none}
+#slide-3 .logo{filter:brightness(0) invert(1)}
+#slide-3 :is(.label,.formats,.folio,.cross,.rubric-description){color:#d5dde0}
+#slide-3 .idea-grid{align-items:stretch;gap:2.5cqw;margin-top:1.2cqw}
+#slide-3 .idea-card{display:grid;grid-template-rows:11.3cqw 1.3cqw 5.8cqw 12.4cqw auto;align-content:start;border-top:1px solid #879197;padding-top:.8cqw}
+#slide-3 .rubric-block{min-height:0}
+#slide-3 .rubric-name{font-size:1.65cqw;line-height:1.15}
+#slide-3 .rubric-description{font-size:1.06cqw;line-height:1.35;margin-top:.5cqw}
+#slide-3 .idea-label{margin:0}
+#slide-3 .idea-title{font-family:ExeedText,Arial,sans-serif;font-size:2.08cqw;line-height:1.2;letter-spacing:-.015em;margin:0}
+#slide-3 .idea-text{font-size:1.2cqw;line-height:1.35}
+#slide-3 .idea-summary{margin:0;padding:0;display:grid;grid-template-rows:8.2cqw 2.5cqw auto;align-content:start}
+#slide-3 .product-box{height:8.2cqw;background:#262d31;border-left:1px solid #879197;padding:.7cqw .85cqw}
+#slide-3 .product-box p,#slide-3 .idea-meta p{font-size:1.1cqw;line-height:1.3}
+#slide-3 .idea-meta{padding-top:.55cqw}
+#slide-3 .idea-actions{padding-top:.4cqw}
+#slide-3 a,#slide-3 .text-button{color:#e4eff3!important;text-decoration-color:#9fabb2!important}
+#slide-3 .footer{padding-top:1cqw}
+</style></body>
+</html>
