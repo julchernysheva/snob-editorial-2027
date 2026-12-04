@@ -38,7 +38,7 @@ function annualContinuousBand(){
 }
 function annualIssueRubrics(issue){
  const value=ANNUAL_ISSUES[issue.id],box=el('section','journal-season-rubrics');
- box.append(el('h3','','Основные рубрики'),annualRubricList(value.main,'annual-main'));
+ box.append(annualRubricList(value.main,'annual-main'));
  if(value.extra.length)box.append(annualRubricList(value.extra,'annual-extra'));
  return box;
 }
@@ -48,7 +48,7 @@ function renderAnnualGrid(){
  const columns=el('div','annual-columns');
  for(const season of ANNUAL_GRID){
   const card=el('section','annual-quarter');card.setAttribute('aria-label',season.quarter);
-  card.append(el('h2','',season.quarter),el('p','annual-period',season.period),el('h3','','Основные рубрики'),annualRubricList(season.main,'annual-main'));
+  card.append(el('h2','',season.quarter),el('p','annual-period',season.period),annualRubricList(season.main,'annual-main'));
   card.append(el('h3','annual-extra-label','Дополняют сезон'),annualRubricList(season.extra,'annual-extra'));
   columns.append(card);
  }
