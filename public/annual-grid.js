@@ -1,18 +1,18 @@
 const ANNUAL_GRID = [
  {quarter:'I квартал',period:'январь — март',main:['Долго и счастливо','Наука красоты','Сверхновые','Семьи','Взгляд в послезавтра'],extra:['Учёные объясняют'],issues:['118']},
- {quarter:'II квартал',period:'апрель — июнь',main:['Промышленность нового мира','По России с любовью','Сделано в России'],extra:['Город'],issues:['119']},
- {quarter:'III квартал',period:'июль — сентябрь',main:['Сверхновые','Университеты','По России с любовью','Сделано в России'],extra:['Учёные объясняют'],issues:['120']},
- {quarter:'IV квартал',period:'октябрь — декабрь',main:['Город','Немалые города','Династии','Сделано в России'],extra:['Сверхновые'],issues:['121','122']}
+ {quarter:'II квартал',period:'апрель — июнь',main:['Промышленность нового мира','По России с любовью','Сделано в России'],extra:['Город','Слово и дело'],issues:['119']},
+ {quarter:'III квартал',period:'июль — сентябрь',main:['Сверхновые','Университеты','По России с любовью','Сделано в России'],extra:['Учёные объясняют','Слово и дело'],issues:['120']},
+ {quarter:'IV квартал',period:'октябрь — декабрь',main:['Город','Немалые города','Династии','Сделано в России'],extra:['Сверхновые','Слово и дело'],issues:['121','122']}
 ];
 const ANNUAL_ISSUES = {
  '118':{main:ANNUAL_GRID[0].main,extra:ANNUAL_GRID[0].extra},
  '119':{main:ANNUAL_GRID[1].main,extra:ANNUAL_GRID[1].extra},
  '120':{main:ANNUAL_GRID[2].main,extra:ANNUAL_GRID[2].extra},
- '121':{main:['Город','Немалые города','Сделано в России'],extra:['Сверхновые']},
- '122':{main:['Династии','Сделано в России'],extra:['Сверхновые']}
+ '121':{main:['Город','Немалые города','Сделано в России'],extra:['Сверхновые','Слово и дело']},
+ '122':{main:['Династии','Сделано в России'],extra:['Сверхновые','Слово и дело']}
 };
 const ANNUAL_CONTINUOUS = [
- ['Русский интеллект','раз в месяц'],['Инженеры нового мира','раз в месяц'],['Слово и дело',''],['Коллекционеры','']
+ ['Русский интеллект','раз в месяц'],['Инженеры нового мира','раз в месяц'],['Коллекционеры','']
 ];
 function annualRubricTarget(label){
  const aliases={'Промышленность нового мира':'Промышленность'};
@@ -39,7 +39,7 @@ function annualContinuousBand(){
 function annualIssueRubrics(issue){
  const value=ANNUAL_ISSUES[issue.id],box=el('section','journal-season-rubrics');
  box.append(el('h3','','Основные рубрики'),annualRubricList(value.main,'annual-main'));
- if(value.extra.length)box.append(el('h3','annual-extra-label','Дополняют'),annualRubricList(value.extra,'annual-extra'));
+ if(value.extra.length)box.append(annualRubricList(value.extra,'annual-extra'));
  return box;
 }
 function renderAnnualGrid(){
