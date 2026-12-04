@@ -1,0 +1,20 @@
+.workspace #blocks{grid-template-columns:270px minmax(0,1fr)!important}
+.format-tree.rubric-menu{padding:0 12px 12px 0;max-height:70vh;overscroll-behavior:contain;scrollbar-width:thin}
+.rubric-menu-heading{font-size:14px;color:var(--muted);margin:0 0 12px;font-weight:600}
+.rubric-menu ul{list-style:none;padding:0;margin:0}.rubric-menu ul ul{margin:0 0 4px 18px;padding:0 0 0 8px;border-left:1px solid var(--line)}
+.rubric-menu li{margin:0;position:static}.rubric-menu ul ul>li::before{display:none}
+.rubric-row{display:flex;align-items:stretch;min-height:44px;border-radius:4px;margin:2px 0}.rubric-row:hover{background:#edf1eb}
+.rubric-link{display:flex;align-items:center;min-width:0;flex:1;padding:10px 8px;color:var(--ink);font-size:16px;line-height:1.35;text-decoration:none;border-radius:4px}
+.rubric-link[aria-current="page"]{background:#e8eee5;color:#a52e28;font-weight:700;box-shadow:inset 3px 0 #c43d35}
+.rubric-disclosure{flex:0 0 32px;width:32px;display:grid;place-items:center;border:0;background:transparent;color:#626b62;cursor:pointer;padding:0;border-radius:4px}
+.rubric-disclosure svg{transition:transform .15s}.rubric-disclosure[aria-expanded="true"] svg{transform:rotate(90deg)}.rubric-leaf{padding-left:32px}
+.rubric-link:focus-visible,.rubric-disclosure:focus-visible,.rubric-mobile-toggle:focus-visible{outline:2px solid #c43d35;outline-offset:2px}
+.rubric-mobile-toggle{display:none}.rubric-menu [hidden]{display:none!important}
+@media(max-width:900px){
+ .workspace #blocks{grid-template-columns:1fr!important}
+ .format-tree.rubric-menu{max-height:none;overflow:visible;padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line)}
+ .rubric-menu-heading{display:none}.rubric-mobile-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+ .rubric-mobile-current{font-size:14px;color:var(--muted);font-weight:400;text-align:right}.rubric-menu[data-mobile-open="false"]>.rubric-list{display:none}
+ .rubric-menu[data-mobile-open="true"]>.rubric-list{display:block;max-height:60vh;overflow:auto;padding-top:10px}.rubric-disclosure{width:44px;flex-basis:44px}.rubric-leaf{padding-left:44px}.rubric-link{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.rubric-disclosure svg{transition:none}}

@@ -9,3 +9,7 @@
 Условия внешних материалов сохраняются: ссылки на Google Drive и snob.ru требуют доступности соответствующих сервисов. Сам сайт и 11 HTML-кейсов находятся в проекте.
 
 Источники: согласованная пользователем сетка; [реестр стандарта и решений](https://docs.google.com/document/d/1qJ98pLuZVP2s1gDW45dz0biJOo9Q5yUVEvSq4n3-6WU/edit). Настройки хостинга: [Netlify](https://docs.netlify.com/build/configure-builds/file-based-configuration/), [Vercel](https://vercel.com/docs/project-configuration/vercel-json).
+
+Постоянный сайт: https://julchernysheva.github.io/snob-editorial-2027/#annual-grid
+
+Публикация выполняется автоматически после отправки изменений в ветку `main`. Закрытие Codex и этого чата не влияет на доступность опубликованного сайта.

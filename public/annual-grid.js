@@ -50,9 +50,7 @@ function renderAnnualGrid(){
   const card=el('section','annual-quarter');card.setAttribute('aria-label',season.quarter);
   card.append(el('h2','',season.quarter),el('p','annual-period',season.period),el('h3','','Основные рубрики'),annualRubricList(season.main,'annual-main'));
   card.append(el('h3','annual-extra-label','Дополняют сезон'),annualRubricList(season.extra,'annual-extra'));
-  const issues=el('div','annual-issues');issues.append(el('h3','','Редакционная привязка'));
-  for(const id of season.issues){const issue=journalIssues.find(i=>i.id===id);const link=el('a','annual-issue','№'+id+' «'+issue.title+'»');link.href='#issue-'+id;issues.append(link,el('span','annual-industry',journalBrands[id]));}
-  card.append(issues);columns.append(card);
+  columns.append(card);
  }
- annualPanel.append(columns,annualContinuousBand());
+ const made=el('section','annual-made-period');made.setAttribute('aria-label','Сделано в России: со второго квартала');made.append(annualRubric('Сделано в России'),el('p','','Со II квартала · апрель — декабрь'));annualPanel.append(columns,made,annualContinuousBand());
 }
