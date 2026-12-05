@@ -1,15 +1,15 @@
 const ANNUAL_GRID = [
- {quarter:'I квартал',period:'январь — март',main:['Долго и счастливо','Наука красоты','Сверхновые','Семьи','Взгляд в послезавтра'],extra:['Учёные объясняют','Инженеры нового мира','Русский интеллект'],issues:['118']},
+ {quarter:'I квартал',period:'январь — март',main:['Долго и счастливо','Наука красоты','Сверхновые','Семьи','Взгляд в послезавтра'],extra:['Русский интеллект','Учёные объясняют','Инженеры нового мира','Сделано в России'],issues:['118']},
  {quarter:'II квартал',period:'апрель — июнь',main:['Промышленность нового мира','По России с любовью','Сделано в России'],extra:['Город','Слово и дело','Библиотеки','Инженеры нового мира','Русский интеллект'],issues:['119']},
  {quarter:'III квартал',period:'июль — сентябрь',main:['Сверхновые','По России с любовью','Сделано в России'],extra:['Учёные объясняют','Слово и дело','Инженеры нового мира','Русский интеллект'],issues:['120']},
  {quarter:'IV квартал',period:'октябрь — декабрь',main:['Город','Немалые города','Династии','Сделано в России'],extra:['Сверхновые','Слово и дело','Коллекционеры','Инженеры нового мира','Русский интеллект'],issues:['121','122']}
 ];
 const ANNUAL_ISSUES = {
- '118':{main:ANNUAL_GRID[0].main,extra:ANNUAL_GRID[0].extra},
- '119':{main:ANNUAL_GRID[1].main,extra:ANNUAL_GRID[1].extra},
- '120':{main:ANNUAL_GRID[2].main,extra:ANNUAL_GRID[2].extra},
- '121':{main:['Город','Немалые города','Сделано в России'],extra:['Сверхновые','Слово и дело','Инженеры нового мира','Русский интеллект']},
- '122':{main:['Династии','Сделано в России'],extra:['Сверхновые','Слово и дело','Коллекционеры','Инженеры нового мира','Русский интеллект']}
+ '118':{main:ANNUAL_GRID[0].main,extra:ANNUAL_GRID[0].extra.filter(label=>label!=='Русский интеллект')},
+ '119':{main:ANNUAL_GRID[1].main,extra:ANNUAL_GRID[1].extra.filter(label=>label!=='Русский интеллект')},
+ '120':{main:ANNUAL_GRID[2].main,extra:ANNUAL_GRID[2].extra.filter(label=>label!=='Русский интеллект')},
+ '121':{main:['Город','Немалые города','Сделано в России'],extra:['Сверхновые','Слово и дело','Инженеры нового мира']},
+ '122':{main:['Династии','Сделано в России'],extra:['Сверхновые','Слово и дело','Коллекционеры','Инженеры нового мира']}
 };
 const ANNUAL_CONTINUOUS = [
  ['Русский интеллект','раз в месяц'],['Инженеры нового мира','раз в месяц']
@@ -52,5 +52,5 @@ function renderAnnualGrid(){
   card.append(el('h3','annual-extra-label','Дополняют сезон'),annualRubricList(season.extra,'annual-extra'));
   columns.append(card);
  }
- const made=el('section','annual-made-period');made.setAttribute('aria-label','Сделано в России: со второго квартала');made.append(annualRubric('Сделано в России'),el('p','','Со II квартала · апрель — декабрь'));annualPanel.append(columns,made,annualContinuousBand());
+ const made=el('section','annual-made-period');made.setAttribute('aria-label','Сделано в России: с марта');made.append(annualRubric('Сделано в России'),el('p','','С марта · март — декабрь'));annualPanel.append(columns,made,annualContinuousBand());
 }
